@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ЛР3 Завдання 2. Фіксована таблична верстка (варіант 7)</title>
+  <style>
+    body { margin: 0; padding: 20px 0; background: #e9edf2; font-family: Arial, sans-serif; color: #222; }
+    .b1, .b3 { background: #2f6fde; color: #fff; }
+    .b2, .b5 { background: #f6c443; }
+    .b4 { background: #fff; }
+    .num { font-weight: bold; font-size: 22px; }
+    p { margin: 8px 0 0; font-size: 14px; line-height: 1.4; }
+    h1 { margin: 0; font-size: 22px; }
+
+    /* Фіксована таблична верстка: ширина в пікселях */
+    .layout { width: 900px; margin: 0 auto; border-collapse: collapse; background: #fff; }
+    .layout td { padding: 16px; vertical-align: top; border: 1px solid #c9d2de; }
+    .layout .side { width: 160px; }
+    .layout .main { width: 580px; height: 360px; }
+    .layout .b1, .layout .b3 { height: 60px; }
+
+  </style>
+</head>
+<body>
+  <!-- Таблична верстка, варіант 7: 1 — шапка, 2 — ліва колонка, 4 — контент, 5 — права колонка, 3 — підвал -->
+  <table class="layout" cellspacing="0" cellpadding="0">
+    <tr>
+      <td class="b1" colspan="3"><span class="num">1</span> <h1>Кав'ярня Aroma</h1></td>
+    </tr>
+    <tr>
+      <td class="b2 side"><span class="num">2</span><p>Меню: Еспресо, Капучино, Лате, Матча</p></td>
+      <td class="b4 main"><span class="num">4</span><p>Кав'ярня Aroma — онлайн-замовлення кави з самовивозом. Оберіть напій, вкажіть час — і ваша кава буде готова саме тоді, коли ви прийдете.</p><p>Кав'ярня Aroma — онлайн-замовлення кави з самовивозом. Оберіть напій, вкажіть час — і ваша кава буде готова саме тоді, коли ви прийдете.</p></td>
+      <td class="b5 side"><span class="num">5</span><p>Акції та новини</p></td>
+    </tr>
+    <tr>
+      <td class="b3" colspan="3"><span class="num">3</span> &copy; 2026 Соколан Валерій, ІК-43</td>
+    </tr>
+  </table>
+</body>
+</html>

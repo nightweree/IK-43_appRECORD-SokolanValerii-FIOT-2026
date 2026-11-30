@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ЛР3 Завдання 3. Flexbox, варіант 7 — Школа програмування</title>
+  <style>
+    /* ЛР №3, Завдання 3, варіант 7 — верстка засобами CSS та FLEXBOX */
+    :root { --yellow: #ffd600; --blue: #3d9be9; --orange: #f7931e; --dark: #111; --gray: #6b6b6b; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Montserrat, "Segoe UI", Arial, sans-serif; color: var(--dark); background: #fff; }
+    .wrap { width: min(100% - 2rem, 68rem); margin: 0 auto; }
+    h2, h3 { margin: 0; }
+    .btn { display: inline-block; padding: .7rem 1.6rem; background: var(--yellow); color: var(--dark); font-weight: 700; font-size: .85rem; text-decoration: none; border: 0; cursor: pointer; transition: transform .2s, box-shadow .2s; }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 .4rem 1rem rgba(0,0,0,.15); }
+    .orange { color: var(--orange); }
+
+    /* Навігація */
+    .nav { display: flex; gap: .6rem; padding: 1rem 0; flex-wrap: wrap; }
+    .nav a { background: var(--dark); color: #fff; padding: .55rem 1rem; font-weight: 700; text-decoration: none; font-size: .9rem; }
+    .nav select { flex: 1 1 10rem; background: var(--dark); color: #fff; border: 0; padding: .55rem 1rem; font-weight: 700; font-size: .9rem; }
+
+    /* Програма курсу */
+    .program-title { text-align: center; padding: 1.5rem 0 1rem; }
+    .program-title small { display: block; color: var(--orange); font-weight: 800; font-size: .8rem; letter-spacing: .05em; }
+    .program-title h2 { font-size: 1.8rem; font-weight: 900; }
+    .program { display: flex; gap: 2rem; align-items: flex-start; padding-bottom: 1.5rem; flex-wrap: wrap; }
+    .hours { flex: 0 0 12rem; }
+    .hours .big { font-size: 6rem; font-weight: 900; line-height: .9; color: transparent; -webkit-text-stroke: 2px var(--orange); }
+    .hours .small { font-size: 2.6rem; font-weight: 900; color: var(--orange); line-height: 1; margin-top: -2.2rem; padding-left: 2.5rem; }
+    .hours .word { font-size: 1.4rem; font-weight: 900; letter-spacing: .1em; padding-left: 1rem; }
+    .hours p { font-weight: 800; font-size: .85rem; }
+    .topics { flex: 1 1 14rem; list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: .55rem; }
+    .topics li { font-size: .78rem; font-weight: 700; display: flex; gap: .5rem; align-items: center; text-transform: uppercase; }
+    .topics li::before { content: ""; width: .55rem; height: .8rem; border: 2px solid #bbb; border-radius: .2rem; }
+    .topics li:first-child { color: var(--blue); }
+    .topics li:first-child::before { border-color: var(--blue); }
+    .program-side { flex: 1 1 14rem; display: flex; flex-direction: column; align-items: flex-end; justify-content: space-between; min-height: 14rem; }
+    .ghost { font-size: 3.5rem; font-weight: 900; color: #eef4fb; line-height: 1; text-align: right; -webkit-text-stroke: 1px #dde9f6; }
+
+    /* Тарифи */
+    .plans { background: var(--blue); padding: 1rem 0 2rem; }
+    .label { display: inline-block; background: var(--yellow); font-weight: 800; font-size: .75rem; padding: .3rem 1.6rem .3rem .8rem; clip-path: polygon(0 0, 100% 0, 88% 100%, 0 100%); margin-bottom: 1rem; }
+    .cards { display: flex; gap: 2rem; justify-content: space-between; flex-wrap: wrap; }
+    .plan { flex: 1 1 14rem; background: #fff; border-radius: .5rem; padding: 1rem 1.25rem; display: flex; flex-direction: column; transition: transform .25s; }
+    .plan:hover { transform: translateY(-6px); }
+    .plan h3 { text-align: center; font-size: .8rem; letter-spacing: .05em; margin-bottom: .8rem; }
+    .plan ul { list-style: none; padding: 0; margin: 0 0 1rem; font-size: .72rem; flex: 1; }
+    .plan li { padding: .2rem 0 .2rem 1.2rem; position: relative; }
+    .plan li::before { content: "✔"; position: absolute; left: 0; color: #2bb24c; }
+    .plan li.off { color: #aaa; }
+    .plan li.off::before { color: #ccc; }
+    .old { text-align: center; text-decoration: line-through; color: #e34b4b; font-weight: 800; }
+    .new { text-align: center; color: var(--blue); font-weight: 900; font-size: 1.3rem; margin: .3rem 0; }
+    .seats { text-align: center; font-size: .7rem; color: var(--blue); margin-bottom: .6rem; }
+    .plan .btn { text-align: center; }
+
+    /* Розстрочка */
+    .pay { background: var(--blue); border-top: 6px solid #fff; padding: 1.5rem 0; color: var(--dark); }
+    .pay .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; flex-wrap: wrap; }
+    .pay small { font-weight: 800; font-size: .8rem; display: block; }
+    .pay h2 { font-size: 1.8rem; font-weight: 900; }
+    .pay p { margin: .3rem 0 0; font-size: .8rem; }
+
+    /* QA */
+    .qa { display: flex; align-items: stretch; flex-wrap: wrap; }
+    .qa-text { flex: 1 1 22rem; padding: 2rem; display: flex; flex-direction: column; justify-content: center; gap: .6rem; }
+    .qa-text h2 { color: var(--orange); font-size: 1.3rem; font-weight: 900; }
+    .qa-text h3 { font-size: 1rem; }
+    .qa-text p { font-size: .8rem; margin: 0; }
+    .qa-photo { flex: 0 1 22rem; min-height: 16rem; background: radial-gradient(circle at 60% 40%, #9fd0ff 0 18%, transparent 19%), repeating-radial-gradient(circle at 60% 40%, transparent 0 22px, rgba(255,255,255,.35) 23px 24px), var(--blue); display: flex; align-items: flex-end; justify-content: center; }
+    .person { width: 9rem; height: 12rem; background: linear-gradient(#2b2b2b 0 30%, #f3d2b8 30% 52%, #e8e8e8 52%); border-radius: 4.5rem 4.5rem 0 0; }
+
+    /* Hero «Школа програмування» */
+    .school { display: flex; align-items: center; gap: 2rem; padding: 2rem 0; flex-wrap: wrap; }
+    .school-text { flex: 1 1 20rem; }
+    .school-text h2 { font-size: 1.2rem; font-weight: 900; }
+    .school-text h2 span { color: var(--blue); }
+    .school-text p { font-size: .7rem; color: var(--gray); }
+    .school-title { flex: 1 1 22rem; text-align: center; }
+    .school-title .outline { font-size: 4.2rem; font-weight: 900; color: transparent; -webkit-text-stroke: 2px var(--blue); line-height: 1; letter-spacing: .05em; }
+    .school-title .solid { font-size: 2.2rem; font-weight: 900; letter-spacing: .05em; }
+
+    /* Відгуки роботодавців */
+    .reviews { background: #eaf3fd; padding: 2rem 0; }
+    .reviews-head { text-align: center; margin-bottom: 1rem; }
+    .reviews-head small { font-weight: 800; font-size: .75rem; display: block; }
+    .reviews-head h2 { color: var(--orange); font-size: 1.4rem; font-weight: 900; }
+    .reviews-head p { max-width: 40rem; margin: .6rem auto 0; font-size: .75rem; text-align: justify; }
+    .reviews-body { display: flex; gap: 2rem; align-items: center; flex-wrap: wrap; }
+    .video { flex: 0 1 16rem; height: 9rem; display: flex; background: linear-gradient(110deg, #3a3a3a 55%, var(--yellow) 55%); color: var(--dark); position: relative; border-radius: .2rem; }
+    .video span { margin: auto 1rem 1rem auto; font-weight: 900; font-size: .9rem; text-align: right; }
+    .video::after { content: "▶"; position: absolute; top: .8rem; right: 1rem; width: 2rem; height: 2rem; border-radius: 50%; background: #fff; color: var(--blue); display: grid; place-items: center; font-size: .8rem; }
+    .partners { flex: 1 1 20rem; display: flex; flex-wrap: wrap; gap: 1.2rem 0; }
+    .partners li { flex: 1 0 25%; list-style: none; text-align: center; font-weight: 800; font-size: 1.1rem; color: #3a4b66; }
+    .partners li:nth-child(odd) { color: var(--blue); }
+
+    /* Популярні напрямки */
+    .popular { background: #222; color: #fff; padding: 2rem 0; }
+    .popular-head { text-align: center; margin-bottom: 1.5rem; }
+    .popular-head small { font-weight: 800; font-size: .75rem; }
+    .popular-head h2 { color: var(--orange); font-size: 1.3rem; font-weight: 900; }
+    .courses { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+    .course { flex: 1 1 14rem; background: #111; border-radius: .5rem; padding: 1.25rem; display: flex; flex-direction: column; align-items: center; text-align: center; gap: .25rem; border: 1px solid #333; transition: border-color .2s; }
+    .course:hover { border-color: var(--yellow); }
+    .icon { width: 2.2rem; height: 2.2rem; display: grid; place-items: center; font-weight: 900; border-radius: .3rem; }
+    .course h3 { font-size: .85rem; margin-top: .4rem; }
+    .course .type { color: var(--orange); font-size: .7rem; font-weight: 700; }
+    .course p { font-size: .72rem; margin: .1rem 0; }
+    .course .left { color: var(--blue); font-size: .72rem; font-weight: 700; margin-top: .8rem; }
+    .course a { color: #fff; font-size: .72rem; font-weight: 700; margin-top: .4rem; border-top: 1px solid #333; width: 100%; padding-top: .6rem; text-decoration: none; }
+
+    /* Футер */
+    .footer { display: flex; align-items: center; gap: .5rem; padding: 1.5rem 0; }
+    .footer .line { flex: 1; background: var(--dark); color: #fff; font-size: .7rem; padding: .5rem 1rem; }
+    .footer a { width: 2rem; height: 2rem; background: var(--dark); color: #fff; display: grid; place-items: center; font-size: .75rem; font-weight: 800; text-decoration: none; }
+
+    @media (max-width: 640px) {
+      .hours { flex-basis: 100%; }
+      .program-side { align-items: flex-start; min-height: auto; gap: 1rem; }
+      .school-title .outline { font-size: 2.8rem; }
+      .partners li { flex-basis: 50%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="nav">
+      <a href="#">Форми навчання</a>
+      <a href="#">Заходи</a>
+      <a href="#">Про Академію</a>
+      <a href="#">Контакти</a>
+      <select aria-label="Місто"><option>Київ</option><option>Львів</option><option>Онлайн</option></select>
+    </nav>
+
+    <div class="program-title">
+      <small>ПРОГРАМА КУРСУ</small>
+      <h2>REACT</h2>
+    </div>
+    <section class="program">
+      <div class="hours">
+        <div class="big">40</div>
+        <div class="small">40</div>
+        <div class="word">ГОДИН</div>
+        <p>ОПАНУЙ REACT ЗА 20 ЗАНЯТЬ</p>
+      </div>
+      <ul class="topics">
+        <li>Встановлення React</li>
+        <li>Класові компоненти</li>
+        <li>State &amp; Props</li>
+        <li>Data forwarding &amp; props drilling</li>
+        <li>Lifecycle hooks</li>
+        <li>Функціональні компоненти</li>
+        <li>Routing</li>
+        <li>Hooks</li>
+        <li>Redux</li>
+      </ul>
+      <div class="program-side">
+        <div class="ghost">CODE<br>REACT</div>
+        <a class="btn" href="#">Записатись на курс</a>
+      </div>
+    </section>
+  </div>
+
+  <section class="plans">
+    <div class="wrap">
+      <span class="label">СТАЦІОНАР</span>
+      <div class="cards">
+        <article class="plan">
+          <h3>MINIMAL</h3>
+          <ul>
+            <li>40 годин</li><li>2 місяці</li><li>12 годин в тиждень</li><li>Розтермінування до 24 міс.</li>
+            <li class="off">Безкоштовне повторне проходження курсу</li><li class="off">Особистий ментор</li>
+          </ul>
+          <div class="old">17 000 грн</div><div class="new">8 500 грн</div><div class="seats">5 вільних місць</div>
+          <a class="btn" href="#">Записатись на курс</a>
+        </article>
+        <article class="plan">
+          <h3>PRO</h3>
+          <ul>
+            <li>40 годин</li><li>2 місяці</li><li>12 годин в тиждень</li><li>Розтермінування до 24 міс.</li>
+            <li>Безкоштовне повторне проходження курсу</li><li>Особистий ментор</li>
+          </ul>
+          <div class="old">25 000 грн</div><div class="new">12 500 грн</div><div class="seats">3 вільних місця</div>
+          <a class="btn" href="#">Записатись на курс</a>
+        </article>
+        <article class="plan">
+          <h3>ІНДИВІДУАЛЬНО</h3>
+          <ul style="list-style:none">
+            <li style="padding-left:0" class="plain">Обсяг, навантаження, тривалість визначаються індивідуально для кожного студента його персональним ментором.</li>
+          </ul>
+          <div class="old">100 000 грн</div><div class="new">51 000 грн</div><div class="seats">1 вільне місце</div>
+          <a class="btn" href="#">Записатись на курс</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="pay">
+    <div class="wrap">
+      <div>
+        <small>НАВЧАЙСЯ ЗАРАЗ</small>
+        <h2>СПЛАЧУЙ ПОТІМ</h2>
+        <p>розтермінування платежів до 24 місяців</p>
+      </div>
+      <a class="btn" href="#">Дізнатись деталі</a>
+    </div>
+  </section>
+
+  <section class="wrap qa">
+    <div class="qa-text">
+      <h2>КОМПЛЕКСНИЙ КУРС<br>ТЕСТУВАННЯ QA</h2>
+      <h3>Такого крутого курсу тестування ще не було!</h3>
+      <p>Найбільший та найкращий курс тестування в Україні. Гарантія працевлаштування. Найбільший набір технологій.</p>
+      <div><a class="btn" href="#">Детальніше</a></div>
+    </div>
+    <div class="qa-photo"><div class="person" aria-label="Фото викладача"></div></div>
+  </section>
+
+  <section class="wrap school">
+    <div class="school-text">
+      <h2>КУРСИ ПРОГРАМУВАННЯ<br><span>З 100% ГАРАНТІЄЮ</span> ПРАЦЕВЛАШТУВАННЯ</h2>
+      <p>Школа отримала високооплачувану роботу своєї мрії. Ми готуємо висококласних IT-спеціалістів.</p>
+    </div>
+    <div class="school-title">
+      <div class="outline">ШКОЛА</div>
+      <div class="solid">ПРОГРАМУВАННЯ</div>
+    </div>
+  </section>
+
+  <section class="reviews">
+    <div class="wrap">
+      <div class="reviews-head">
+        <small>ВІДГУКИ ВІД РОБОТОДАВЦІВ</small>
+        <h2>ПІДТВЕРДЖЕНА ЯКІСТЬ</h2>
+        <p>Школа програмування — єдина, що має відгуки від роботодавців, які входять до списку найкращих IT-компаній. А випускники курсів з інкубатором отримують гарантію працевлаштування впродовж 6 місяців після успішного закінчення навчання.</p>
+      </div>
+      <div class="reviews-body">
+        <div class="video"><span>ВІДГУКИ<br>РОБОТОДАВЦІВ</span></div>
+        <ul class="partners">
+          <li>Partner&nbsp;1</li><li>Partner&nbsp;2</li><li>Partner&nbsp;3</li><li>Partner&nbsp;4</li>
+          <li>Partner&nbsp;5</li><li>Partner&nbsp;6</li><li>Partner&nbsp;7</li><li>Partner&nbsp;8</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="popular">
+    <div class="wrap">
+      <div class="popular-head">
+        <small>ПОПУЛЯРНІ НАПРЯМКИ</small>
+        <h2>КУРСІВ ПРОГРАМУВАННЯ</h2>
+      </div>
+      <div class="courses">
+        <article class="course">
+          <div class="icon" style="background:#f7df1e">JS</div>
+          <h3>JAVASCRIPT</h3><span class="type">Комплексний курс</span>
+          <p>Стартовий рівень: початківець</p><p>Тривалість: 5–11 місяців</p><p>Ціна: від 14500 грн</p>
+          <span class="left">Залишилось 3 місця</span><a href="#">Детальніше</a>
+        </article>
+        <article class="course">
+          <div class="icon" style="background:#e76f00;color:#fff">J</div>
+          <h3>JAVA</h3><span class="type">Комплексний курс</span>
+          <p>Стартовий рівень: початківець</p><p>Тривалість: 6–11 місяців</p><p>Ціна: від 14500 грн</p>
+          <span class="left">Залишилось 6 місць</span><a href="#">Детальніше</a>
+        </article>
+        <article class="course">
+          <div class="icon" style="background:#3572a5;color:#ffd43b">Py</div>
+          <h3>PYTHON</h3><span class="type">Комплексний курс</span>
+          <p>Стартовий рівень: початківець</p><p>Тривалість: 6–11 місяців</p><p>Ціна: від 14500 грн</p>
+          <span class="left">Залишилось 4 місця</span><a href="#">Детальніше</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <footer class="wrap footer">
+    <div class="line">&copy; 2026 Школа програмування. Верстка: Соколан Валерій, ІК-43</div>
+    <a href="#" aria-label="Facebook">f</a><a href="#" aria-label="YouTube">▶</a><a href="#" aria-label="Telegram">✈</a><a href="#" aria-label="Instagram">◎</a>
+  </footer>
+</body>
+</html>

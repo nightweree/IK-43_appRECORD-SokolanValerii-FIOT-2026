@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ЛР3 Завдання 2. Гумова блокова верстка (варіант 8)</title>
+  <style>
+    body { margin: 0; padding: 20px 0; background: #e9edf2; font-family: Arial, sans-serif; color: #222; }
+    .b1, .b3 { background: #2f6fde; color: #fff; }
+    .b2, .b5 { background: #f6c443; }
+    .b4 { background: #fff; }
+    .num { font-weight: bold; font-size: 22px; }
+    p { margin: 8px 0 0; font-size: 14px; line-height: 1.4; }
+    h1 { margin: 0; font-size: 22px; }
+
+    /* Гумова блокова верстка на плаваючих елементах: ширини у відсотках */
+    .page { width: 90%; margin: 0 auto; background: #fff; }
+    .box { padding: 16px; box-sizing: border-box; border: 1px solid #c9d2de; }
+    header, footer { clear: both; height: 70px; }
+    .side { float: left; width: 22%; height: 420px; }
+    .right { float: left; width: 78%; }
+    .bar { height: 60px; }
+    .content { height: 360px; }
+    footer { clear: both; }
+
+  </style>
+</head>
+<body>
+  <!-- Блокова верстка, варіант 8: 1 — шапка, 2 — ліва колонка, 5 — смуга над контентом, 4 — контент, 3 — підвал -->
+  <div class="page">
+    <header class="b1 box"><span class="num">1</span> <h1>Кав'ярня Aroma</h1></header>
+    <aside class="b2 box side"><span class="num">2</span><p>Меню: Еспресо, Капучино, Лате, Матча</p></aside>
+    <div class="right">
+      <nav class="b5 box bar"><span class="num">5</span> Головна · Меню · Ціни · Контакти</nav>
+      <main class="b4 box content"><span class="num">4</span><p>Кав'ярня Aroma — онлайн-замовлення кави з самовивозом. Оберіть напій, вкажіть час — і ваша кава буде готова саме тоді, коли ви прийдете.</p><p>Кав'ярня Aroma — онлайн-замовлення кави з самовивозом. Оберіть напій, вкажіть час — і ваша кава буде готова саме тоді, коли ви прийдете.</p></main>
+    </div>
+    <footer class="b3 box"><span class="num">3</span> &copy; 2026 Соколан Валерій, ІК-43</footer>
+  </div>
+</body>
+</html>
