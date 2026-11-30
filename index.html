@@ -5,51 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="author" content="Соколан Валерій, ІК-43">
   <title>Звіти з лабораторних робіт — Соколан Валерій, ІК-43</title>
-  <style>
-    * { box-sizing: border-box; }
-    body { margin: 0; font-family: "Times New Roman", Times, serif; font-size: 17px; color: #1d2433; background: #f4f6fa; }
-    a { color: #1f4fb5; }
-    .wrap { max-width: 1200px; margin: 0 auto; padding: 16px; }
-    header.title { display: flex; align-items: center; gap: 16px; background: #fff; border: 1px solid #cfd7e3; padding: 16px 20px; }
-    header.title .text { flex: 1; text-align: center; }
-    header.title h1 { margin: 0; font-size: 22px; text-transform: uppercase; }
-    header.title h2 { margin: 4px 0 8px; font-size: 18px; text-transform: uppercase; }
-    header.title .faculty { font-weight: bold; font-size: 18px; letter-spacing: 1px; margin: 6px 0; }
-    header.title .author { margin: 0; }
-    header.title img { border: 1px solid #8a97ab; }
-    nav.labs ul { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 14px 0; }
-    nav.labs li { flex: 1 1 100px; }
-    nav.labs a, nav.labs span { display: block; text-align: center; padding: 8px 4px; border: 1px solid #9aa7bb; font-size: 14px; text-decoration: none; color: #1d2433; background: #fff; height: 100%; }
-    nav.labs a.active { background: #fff35c; font-weight: bold; }
-    nav.labs span.disabled { color: #8a94a6; background: #eef1f5; }
-    .layout { display: grid; grid-template-columns: 280px 1fr; gap: 16px; align-items: start; }
-    aside ul { list-style: none; padding: 0; margin: 0; }
-    aside li { margin-bottom: 10px; }
-    aside a { display: block; padding: 10px 16px; border: 1px solid #9aa7bb; border-radius: 24px; background: #fff; color: #1d2433; text-decoration: none; font-weight: bold; font-size: 15px; }
-    aside a:hover { background: #e6eefc; }
-    aside ul ul { margin: 8px 0 0 36px; }
-    aside ul ul a { font-weight: normal; font-size: 14px; padding: 6px 14px; }
-    .content { background: #fff; border: 1px solid #cfd7e3; padding: 8px 24px 24px; min-height: 480px; min-width: 0; }
-    .panel { display: none; }
-    .panel:target { display: block; }
-    .content:not(:has(.panel:target)) #topic { display: block; }
-    .panel h2 { border-bottom: 2px solid #1f4fb5; padding-bottom: 6px; }
-    pre.code { background: #1e2330; color: #e6e9ef; padding: 14px; overflow: auto; max-height: 520px; font-size: 13px; line-height: 1.45; border-radius: 6px; }
-    code { font-family: Consolas, "Courier New", monospace; font-size: .9em; }
-    p code, li code, td code { background: #eef1f6; padding: 1px 4px; border-radius: 3px; }
-    img.shot { max-width: 100%; border: 1px solid #cfd7e3; }
-    figure { margin: 12px 0; }
-    figcaption { text-align: center; font-style: italic; margin-top: 6px; }
-    table.data, table.links { border-collapse: collapse; width: 100%; margin: 10px 0; }
-    table.data th, table.data td, table.links th, table.links td { border: 1px solid #b8c2d1; padding: 6px 10px; text-align: left; vertical-align: top; }
-    table.data th, table.links th { background: #e6eefc; }
-    .note { background: #fff8e1; border-left: 4px solid #f0b400; padding: 8px 12px; }
-    section.extra { background: #fff; border: 1px solid #cfd7e3; margin-top: 16px; padding: 8px 24px 16px; }
-    section.extra h2 { text-align: center; }
-    section.extra li { margin-bottom: 8px; }
-    footer { text-align: center; color: #5b6578; font-size: 14px; padding: 16px; }
-    @media (max-width: 800px) { .layout { grid-template-columns: 1fr; } header.title { flex-direction: column; } }
-  </style>
+  <link rel="stylesheet" href="report.css">
 </head>
 <body>
 <div class="wrap">
@@ -61,37 +17,20 @@
       <p class="faculty">ФІОТ ІСТ</p>
       <p class="author">Виконавець: студент групи <b>ІК-43</b> <b>Соколан Валерій</b></p>
     </div>
-    <!-- Замініть photo.jpg на власне фото (наприклад, photo.jpg) -->
     <img src="photo.jpg" alt="Фото студента" width="90" height="119">
   </header>
 
   <nav class="labs" aria-label="Лабораторні роботи">
-    <ul><li><a href="#topic" class="active">Лабораторна<br>робота №1</a></li><li><span class="disabled" title="Ще не виконано">Лабораторна<br>робота №2</span></li><li><span class="disabled" title="Ще не виконано">Лабораторна<br>робота №3</span></li><li><span class="disabled" title="Ще не виконано">Лабораторна<br>робота №4</span></li><li><span class="disabled" title="Ще не виконано">Лабораторна<br>робота №5</span></li><li><span class="disabled" title="Ще не виконано">Лабораторна<br>робота №6</span></li><li><span class="disabled" title="Ще не виконано">Лабораторна<br>робота №7</span></li><li><span class="disabled" title="Ще не виконано">Лабораторна<br>робота №8</span></li><li><span class="disabled" title="Ще не виконано">Лабораторна<br>робота №9</span></li></ul>
+    <ul><li><a href="#l1-topic" class="lab-tab" data-lab="1">Лабораторна<br>робота №1</a></li><li><a href="#l2-topic" class="lab-tab" data-lab="2">Лабораторна<br>робота №2</a></li><li><a href="#l3-topic" class="lab-tab" data-lab="3">Лабораторна<br>робота №3</a></li><li><a href="#l4-topic" class="lab-tab" data-lab="4">Лабораторна<br>робота №4</a></li><li><a href="#l5-topic" class="lab-tab" data-lab="5">Лабораторна<br>робота №5</a></li><li><span class="disabled" title="Ще не виконано">Лабораторна<br>робота №6</span></li><li><span class="disabled" title="Ще не виконано">Лабораторна<br>робота №7</span></li><li><span class="disabled" title="Ще не виконано">Лабораторна<br>робота №8</span></li><li><span class="disabled" title="Ще не виконано">Лабораторна<br>робота №9</span></li></ul>
   </nav>
 
   <div class="layout">
     <aside>
-      <nav aria-label="Розділи лабораторної роботи №1">
-        <ul>
-          <li><a href="#topic">Тема, мета, місце розташування сайту, звіту</a></li>
-          <li><a href="#domain">Опис предметного середовища. Опис бізнес-логіки</a></li>
-          <li><a href="#structure">Структура документа</a>
-            <ul>
-              <li><a href="#table">HTML-код таблиці</a></li>
-              <li><a href="#image">HTML-код зображення</a></li>
-              <li><a href="#form">HTML-код форми</a></li>
-              <li><a href="#lists">HTML-код списків</a></li>
-            </ul>
-          </li>
-          <li><a href="#mainpage">Головна сторінка WEB-застосунку</a></li>
-          <li><a href="#maincode">Код головної сторінки WEB-застосунку</a></li>
-          <li><a href="#conclusions">Висновки</a></li>
-        </ul>
-      </nav>
+      <nav class="lab-menu" data-lab="1" aria-label="Розділи ЛР №1"><ul><li><a href="#l1-topic">Тема, мета, місце розташування сайту, звіту</a></li><li><a href="#l1-domain">Опис предметного середовища. Опис бізнес-логіки</a></li><li><a href="#l1-structure">Структура документа</a><ul><li><a href="#l1-table">HTML-код таблиці</a></li><li><a href="#l1-image">HTML-код зображення</a></li><li><a href="#l1-form">HTML-код форми</a></li><li><a href="#l1-lists">HTML-код списків</a></li></ul></li><li><a href="#l1-mainpage">Головна сторінка WEB-застосунку</a></li><li><a href="#l1-maincode">Код головної сторінки WEB-застосунку</a></li><li><a href="#l1-conclusions">Висновки</a></li></ul></nav><nav class="lab-menu" data-lab="2" aria-label="Розділи ЛР №2"><ul><li><a href="#l2-topic">Тема, мета, місце розташування</a></li><li><a href="#l2-tag">Селектори</a><ul><li><a href="#l2-tag">Селектори тегу</a></li><li><a href="#l2-class">Селектори класів</a></li><li><a href="#l2-id">Селектори ідентифікаторів</a></li><li><a href="#l2-other">Інші селектори</a></li></ul></li><li><a href="#l2-css">CSS: Шрифти Текст Таблиці Фон Контур Списки CSS Просунутий</a></li><li><a href="#l2-resume">Резюме</a></li><li><a href="#l2-report">Звітний HTML-документ</a></li><li><a href="#l2-conclusions">Висновки</a></li></ul></nav><nav class="lab-menu" data-lab="3" aria-label="Розділи ЛР №3"><ul><li><a href="#l3-topic">Тема, мета, місце розташування</a></li><li><a href="#l3-layout">Завдання №1. Макет сайту</a></li><li><a href="#l3-site">Верстка власного сайту</a></li><li><a href="#l3-screens">Головна сторінка (скріншоти)</a></li><li><a href="#l3-code">HTML та CSS код головної сторінки</a></li><li><a href="#l3-task2">Завдання №2. Таблична / блокова верстка</a></li><li><a href="#l3-task3">Завдання №3. FLEXBOX</a></li><li><a href="#l3-adaptive">Медіа-запити та CSS-правила</a></li><li><a href="#l3-conclusions">Висновки</a></li></ul></nav><nav class="lab-menu" data-lab="4" aria-label="Розділи ЛР №4"><ul><li><a href="#l4-topic">Тема, мета, посилання</a></li><li><a href="#l4-task1">Завдання №1</a></li><li><a href="#l4-task2">Завдання №2</a></li><li><a href="#l4-task3">Завдання №3</a></li><li><a href="#l4-task4">Завдання №4</a></li><li><a href="#l4-task5">Завдання №5</a></li><li><a href="#l4-task6">Завдання №6</a></li><li><a href="#l4-task7">Завдання №7</a></li><li><a href="#l4-task8">Завдання №8</a></li><li><a href="#l4-task9">Завдання №9</a></li><li><a href="#l4-task10">Завдання №10</a></li><li><a href="#l4-conclusions">Висновки</a></li></ul></nav><nav class="lab-menu" data-lab="5" aria-label="Розділи ЛР №5"><ul><li><a href="#l5-topic">Тема, мета, посилання</a></li><li><a href="#l5-object">Об'єкт</a></li><li><a href="#l5-methods">Методи об'єкта</a></li><li><a href="#l5-array">Масив об'єктів</a></li><li><a href="#l5-destruct">Деструктуризація</a></li><li><a href="#l5-callback">Callback-функції</a></li><li><a href="#l5-arrow">Стрілочні функції</a></li><li><a href="#l5-arrowcb">Стрілочні як колбеки</a></li><li><a href="#l5-iter">Перебираючі методи</a></li><li><a href="#l5-live">Сторінка із завданнями</a></li><li><a href="#l5-conclusions">Висновки</a></li></ul></nav>
     </aside>
 
     <main class="content">
-<section class="panel" id="topic">
+<section class="panel" id="l1-topic" data-lab="1">
 <h2>Тема, мета, місце розташування WEB-застосунку та звіту</h2>
 
 <h3>Лабораторна робота №1.1</h3>
@@ -115,7 +54,7 @@
 </table>
 
 </section>
-<section class="panel" id="domain">
+<section class="panel" id="l1-domain" data-lab="1">
 <h2>Опис предметного середовища. Опис бізнес-логіки</h2>
 
       <h3>Опис предметного середовища</h3>
@@ -197,7 +136,7 @@
       </table>
     
 </section>
-<section class="panel" id="structure">
+<section class="panel" id="l1-structure" data-lab="1">
 <h2>Структура головної сторінки WEB-застосунку</h2>
 
 <p>Головна сторінка побудована на семантичних тегах HTML5: <code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>,
@@ -226,41 +165,13 @@
 &lt;/body&gt;
 &lt;/html&gt;</code></pre>
 <p>Окремо HTML-код кожного елемента наведено в підрозділах:
-<a href="#table">таблиця</a>, <a href="#image">зображення</a>, <a href="#form">форма</a>, <a href="#lists">списки</a>.</p>
+<a href="#l1-table">таблиця</a>, <a href="#l1-image">зображення</a>, <a href="#l1-form">форма</a>, <a href="#l1-lists">списки</a>.</p>
 
 </section>
-<section class="panel" id="table">
+<section class="panel" id="l1-table" data-lab="1">
 <h2>HTML-код таблиці</h2>
 
-<pre class="code"><code>&lt;section id=&quot;prices&quot;&gt;
-  &lt;h2&gt;Ціни на напої&lt;/h2&gt;
-  &lt;table border=&quot;1&quot; cellpadding=&quot;8&quot; cellspacing=&quot;0&quot; width=&quot;100%&quot; bordercolor=&quot;#8a4b24&quot;&gt;
-    &lt;caption&gt;&lt;b&gt;Таблиця 1. Прайс-лист кав&#x27;ярні Aroma&lt;/b&gt;&lt;/caption&gt;
-    &lt;thead bgcolor=&quot;#e8d5bd&quot;&gt;
-      &lt;tr&gt;
-        &lt;th rowspan=&quot;2&quot;&gt;№&lt;/th&gt;
-        &lt;th rowspan=&quot;2&quot;&gt;Напій&lt;/th&gt;
-        &lt;th colspan=&quot;3&quot;&gt;Ціна за об&#x27;єм, грн&lt;/th&gt;
-        &lt;th rowspan=&quot;2&quot;&gt;Час приготування&lt;/th&gt;
-      &lt;/tr&gt;
-      &lt;tr&gt;
-        &lt;th&gt;S (250 мл)&lt;/th&gt;
-        &lt;th&gt;M (350 мл)&lt;/th&gt;
-        &lt;th&gt;L (450 мл)&lt;/th&gt;
-      &lt;/tr&gt;
-    &lt;/thead&gt;
-    &lt;tbody align=&quot;center&quot;&gt;
-      &lt;tr&gt;&lt;td&gt;1&lt;/td&gt;&lt;td align=&quot;left&quot;&gt;Еспресо&lt;/td&gt;&lt;td&gt;45&lt;/td&gt;&lt;td&gt;—&lt;/td&gt;&lt;td&gt;—&lt;/td&gt;&lt;td&gt;2 хв&lt;/td&gt;&lt;/tr&gt;
-      &lt;tr&gt;&lt;td&gt;2&lt;/td&gt;&lt;td align=&quot;left&quot;&gt;Американо&lt;/td&gt;&lt;td&gt;50&lt;/td&gt;&lt;td&gt;60&lt;/td&gt;&lt;td&gt;70&lt;/td&gt;&lt;td&gt;3 хв&lt;/td&gt;&lt;/tr&gt;
-      &lt;tr&gt;&lt;td&gt;3&lt;/td&gt;&lt;td align=&quot;left&quot;&gt;Капучино&lt;/td&gt;&lt;td&gt;60&lt;/td&gt;&lt;td&gt;72&lt;/td&gt;&lt;td&gt;84&lt;/td&gt;&lt;td&gt;4 хв&lt;/td&gt;&lt;/tr&gt;
-      &lt;tr&gt;&lt;td&gt;4&lt;/td&gt;&lt;td align=&quot;left&quot;&gt;Лате&lt;/td&gt;&lt;td&gt;65&lt;/td&gt;&lt;td&gt;78&lt;/td&gt;&lt;td&gt;90&lt;/td&gt;&lt;td&gt;4 хв&lt;/td&gt;&lt;/tr&gt;
-      &lt;tr&gt;&lt;td&gt;5&lt;/td&gt;&lt;td align=&quot;left&quot;&gt;Матча лате&lt;/td&gt;&lt;td&gt;80&lt;/td&gt;&lt;td&gt;95&lt;/td&gt;&lt;td&gt;110&lt;/td&gt;&lt;td&gt;5 хв&lt;/td&gt;&lt;/tr&gt;
-    &lt;/tbody&gt;
-    &lt;tfoot bgcolor=&quot;#f3e6d3&quot;&gt;
-      &lt;tr&gt;&lt;td colspan=&quot;6&quot; align=&quot;center&quot;&gt;&lt;i&gt;Альтернативне молоко (вівсяне, мигдальне) — +15 грн&lt;/i&gt;&lt;/td&gt;&lt;/tr&gt;
-    &lt;/tfoot&gt;
-  &lt;/table&gt;
-&lt;/section&gt;</code></pre>
+<pre class="code" data-src="https://raw.githubusercontent.com/nightweree/IK-43_appWEB-SokolanValerii-FIOT-2026/3ac0ef56288f2fc097b0410376a5ab94885acb07/index.html" data-from="&lt;section id=&quot;prices&quot;&gt;" data-to="&lt;!-- ===== СПИСКИ"></pre>
 <h3>Скріншот таблиці</h3>
 <figure><img src="table.png" alt="Скріншот таблиці цін" class="shot"></figure>
 <h3>Теорія: теги та атрибути таблиць</h3>
@@ -287,29 +198,10 @@
 надалі оформлення таблиць виконується засобами CSS.</p>
 
 </section>
-<section class="panel" id="image">
+<section class="panel" id="l1-image" data-lab="1">
 <h2>HTML-код зображення</h2>
 
-<pre class="code"><code>&lt;!-- Логотип у шапці (зображення-посилання) --&gt;
-&lt;a href=&quot;index.html&quot; title=&quot;На головну&quot;&gt;
-  &lt;img src=&quot;logo.svg&quot; alt=&quot;Логотип кав&#x27;ярні Aroma&quot; width=&quot;70&quot; height=&quot;70&quot;&gt;
-&lt;/a&gt;
-
-&lt;!-- Банер --&gt;
-&lt;img src=&quot;hero.svg&quot; alt=&quot;Банер: чашка кави та напис «Замовляй онлайн — забирай без черги»&quot;
-     width=&quot;800&quot; height=&quot;320&quot; title=&quot;Кав&#x27;ярня Aroma&quot;&gt;
-
-&lt;section id=&quot;menu&quot;&gt;
-  &lt;h2&gt;Наше меню&lt;/h2&gt;
-  &lt;table width=&quot;100%&quot; cellpadding=&quot;8&quot;&gt;
-    &lt;tr align=&quot;center&quot;&gt;
-      &lt;td&gt;&lt;img src=&quot;espresso.svg&quot; alt=&quot;Еспресо&quot; width=&quot;160&quot; height=&quot;160&quot;&gt;&lt;h3&gt;Еспресо&lt;/h3&gt;&lt;/td&gt;
-      &lt;td&gt;&lt;img src=&quot;cappuccino.svg&quot; alt=&quot;Капучино&quot; width=&quot;160&quot; height=&quot;160&quot;&gt;&lt;h3&gt;Капучино&lt;/h3&gt;&lt;/td&gt;
-      &lt;td&gt;&lt;img src=&quot;latte.svg&quot; alt=&quot;Лате&quot; width=&quot;160&quot; height=&quot;160&quot;&gt;&lt;h3&gt;Лате&lt;/h3&gt;&lt;/td&gt;
-      &lt;td&gt;&lt;img src=&quot;matcha.svg&quot; alt=&quot;Матча лате&quot; width=&quot;160&quot; height=&quot;160&quot;&gt;&lt;h3&gt;Матча лате&lt;/h3&gt;&lt;/td&gt;
-    &lt;/tr&gt;
-  &lt;/table&gt;
-&lt;/section&gt;</code></pre>
+<pre class="code" data-src="https://raw.githubusercontent.com/nightweree/IK-43_appWEB-SokolanValerii-FIOT-2026/3ac0ef56288f2fc097b0410376a5ab94885acb07/index.html" data-from="&lt;!-- ===== ГОЛОВНИЙ БАНЕР" data-to="&lt;!-- ===== ТАБЛИЦЯ ЦІН"></pre>
 <h3>Скріншот зображень</h3>
 <figure><img src="images.png" alt="Скріншот блоку меню із зображеннями" class="shot"></figure>
 <h3>Теорія: атрибути тегу &lt;img&gt;</h3>
@@ -329,78 +221,10 @@
 Підтримувані формати: JPEG, PNG, GIF, SVG, WebP, AVIF.</p>
 
 </section>
-<section class="panel" id="form">
+<section class="panel" id="l1-form" data-lab="1">
 <h2>HTML-код форми</h2>
 
-<pre class="code"><code>&lt;section id=&quot;order&quot;&gt;
-  &lt;h2&gt;Оформити замовлення&lt;/h2&gt;
-  &lt;form action=&quot;#&quot; method=&quot;post&quot; name=&quot;orderForm&quot;&gt;
-    &lt;fieldset&gt;
-      &lt;legend&gt;&lt;b&gt;Дані замовлення&lt;/b&gt;&lt;/legend&gt;
-      &lt;table cellpadding=&quot;6&quot;&gt;
-        &lt;tr&gt;
-          &lt;td&gt;&lt;label for=&quot;name&quot;&gt;Ім&#x27;я:&lt;/label&gt;&lt;/td&gt;
-          &lt;td&gt;&lt;input type=&quot;text&quot; id=&quot;name&quot; name=&quot;name&quot; placeholder=&quot;Ваше ім&#x27;я&quot; required&gt;&lt;/td&gt;
-        &lt;/tr&gt;
-        &lt;tr&gt;
-          &lt;td&gt;&lt;label for=&quot;phone&quot;&gt;Телефон:&lt;/label&gt;&lt;/td&gt;
-          &lt;td&gt;&lt;input type=&quot;tel&quot; id=&quot;phone&quot; name=&quot;phone&quot; placeholder=&quot;+380 XX XXX XX XX&quot; required&gt;&lt;/td&gt;
-        &lt;/tr&gt;
-        &lt;tr&gt;
-          &lt;td&gt;&lt;label for=&quot;email&quot;&gt;E-mail:&lt;/label&gt;&lt;/td&gt;
-          &lt;td&gt;&lt;input type=&quot;email&quot; id=&quot;email&quot; name=&quot;email&quot; placeholder=&quot;name@example.com&quot;&gt;&lt;/td&gt;
-        &lt;/tr&gt;
-        &lt;tr&gt;
-          &lt;td&gt;&lt;label for=&quot;drink&quot;&gt;Напій:&lt;/label&gt;&lt;/td&gt;
-          &lt;td&gt;
-            &lt;select id=&quot;drink&quot; name=&quot;drink&quot;&gt;
-              &lt;option value=&quot;espresso&quot;&gt;Еспресо&lt;/option&gt;
-              &lt;option value=&quot;americano&quot;&gt;Американо&lt;/option&gt;
-              &lt;option value=&quot;cappuccino&quot; selected&gt;Капучино&lt;/option&gt;
-              &lt;option value=&quot;latte&quot;&gt;Лате&lt;/option&gt;
-              &lt;option value=&quot;matcha&quot;&gt;Матча лате&lt;/option&gt;
-            &lt;/select&gt;
-          &lt;/td&gt;
-        &lt;/tr&gt;
-        &lt;tr&gt;
-          &lt;td&gt;Об&#x27;єм:&lt;/td&gt;
-          &lt;td&gt;
-            &lt;input type=&quot;radio&quot; id=&quot;s&quot; name=&quot;size&quot; value=&quot;S&quot;&gt;&lt;label for=&quot;s&quot;&gt;S&lt;/label&gt;
-            &lt;input type=&quot;radio&quot; id=&quot;m&quot; name=&quot;size&quot; value=&quot;M&quot; checked&gt;&lt;label for=&quot;m&quot;&gt;M&lt;/label&gt;
-            &lt;input type=&quot;radio&quot; id=&quot;l&quot; name=&quot;size&quot; value=&quot;L&quot;&gt;&lt;label for=&quot;l&quot;&gt;L&lt;/label&gt;
-          &lt;/td&gt;
-        &lt;/tr&gt;
-        &lt;tr&gt;
-          &lt;td&gt;Добавки:&lt;/td&gt;
-          &lt;td&gt;
-            &lt;input type=&quot;checkbox&quot; id=&quot;syrup&quot; name=&quot;extras&quot; value=&quot;syrup&quot;&gt;&lt;label for=&quot;syrup&quot;&gt;Сироп&lt;/label&gt;
-            &lt;input type=&quot;checkbox&quot; id=&quot;shot&quot; name=&quot;extras&quot; value=&quot;shot&quot;&gt;&lt;label for=&quot;shot&quot;&gt;Додатковий шот&lt;/label&gt;
-            &lt;input type=&quot;checkbox&quot; id=&quot;oat&quot; name=&quot;extras&quot; value=&quot;oat&quot;&gt;&lt;label for=&quot;oat&quot;&gt;Вівсяне молоко&lt;/label&gt;
-          &lt;/td&gt;
-        &lt;/tr&gt;
-        &lt;tr&gt;
-          &lt;td&gt;&lt;label for=&quot;qty&quot;&gt;Кількість:&lt;/label&gt;&lt;/td&gt;
-          &lt;td&gt;&lt;input type=&quot;number&quot; id=&quot;qty&quot; name=&quot;qty&quot; min=&quot;1&quot; max=&quot;10&quot; value=&quot;1&quot;&gt;&lt;/td&gt;
-        &lt;/tr&gt;
-        &lt;tr&gt;
-          &lt;td&gt;&lt;label for=&quot;time&quot;&gt;Час отримання:&lt;/label&gt;&lt;/td&gt;
-          &lt;td&gt;&lt;input type=&quot;time&quot; id=&quot;time&quot; name=&quot;time&quot; required&gt;&lt;/td&gt;
-        &lt;/tr&gt;
-        &lt;tr&gt;
-          &lt;td&gt;&lt;label for=&quot;comment&quot;&gt;Коментар:&lt;/label&gt;&lt;/td&gt;
-          &lt;td&gt;&lt;textarea id=&quot;comment&quot; name=&quot;comment&quot; rows=&quot;3&quot; cols=&quot;35&quot; placeholder=&quot;Побажання до замовлення&quot;&gt;&lt;/textarea&gt;&lt;/td&gt;
-        &lt;/tr&gt;
-        &lt;tr&gt;
-          &lt;td&gt;&lt;/td&gt;
-          &lt;td&gt;
-            &lt;input type=&quot;submit&quot; value=&quot;Замовити&quot;&gt;
-            &lt;input type=&quot;reset&quot; value=&quot;Очистити&quot;&gt;
-          &lt;/td&gt;
-        &lt;/tr&gt;
-      &lt;/table&gt;
-    &lt;/fieldset&gt;
-  &lt;/form&gt;
-&lt;/section&gt;</code></pre>
+<pre class="code" data-src="https://raw.githubusercontent.com/nightweree/IK-43_appWEB-SokolanValerii-FIOT-2026/3ac0ef56288f2fc097b0410376a5ab94885acb07/index.html" data-from="&lt;section id=&quot;order&quot;&gt;" data-to="&lt;!-- ===== ПІДВАЛ"></pre>
 <h3>Скріншот форми</h3>
 <figure><img src="form.png" alt="Скріншот форми замовлення" class="shot"></figure>
 <h3>Теорія: теги та атрибути форм</h3>
@@ -415,47 +239,10 @@
 </ul>
 
 </section>
-<section class="panel" id="lists">
+<section class="panel" id="l1-lists" data-lab="1">
 <h2>HTML-код списків</h2>
 
-<pre class="code"><code>&lt;section id=&quot;how&quot;&gt;
-  &lt;h2&gt;Як зробити замовлення&lt;/h2&gt;
-  &lt;ol type=&quot;1&quot;&gt;
-    &lt;li&gt;Зареєструйтеся або увійдіть до особистого кабінету.&lt;/li&gt;
-    &lt;li&gt;Оберіть напій та його об&#x27;єм у меню.&lt;/li&gt;
-    &lt;li&gt;Додайте добавки (сироп, додатковий шот, альтернативне молоко).&lt;/li&gt;
-    &lt;li&gt;Вкажіть кав&#x27;ярню та час, коли заберете замовлення.&lt;/li&gt;
-    &lt;li&gt;Оплатіть онлайн і отримайте номер замовлення.&lt;/li&gt;
-  &lt;/ol&gt;
-
-  &lt;h3&gt;Чому обирають нас&lt;/h3&gt;
-  &lt;ul type=&quot;disc&quot;&gt;
-    &lt;li&gt;Без черги — замовлення готове до вашого приходу&lt;/li&gt;
-    &lt;li&gt;Свіже обсмаження зерна щотижня&lt;/li&gt;
-    &lt;li&gt;Бонусна програма:
-      &lt;ul type=&quot;circle&quot;&gt;
-        &lt;li&gt;кожна 10-та кава — безкоштовно;&lt;/li&gt;
-        &lt;li&gt;знижка 10% у день народження.&lt;/li&gt;
-      &lt;/ul&gt;
-    &lt;/li&gt;
-    &lt;li&gt;3 кав&#x27;ярні в Києві&lt;/li&gt;
-  &lt;/ul&gt;
-
-  &lt;h3&gt;Наші адреси&lt;/h3&gt;
-  &lt;ol type=&quot;A&quot;&gt;
-    &lt;li&gt;вул. Політехнічна, 14 (біля КПІ)&lt;/li&gt;
-    &lt;li&gt;просп. Берестейський, 37&lt;/li&gt;
-    &lt;li&gt;вул. Хрещатик, 22&lt;/li&gt;
-  &lt;/ol&gt;
-
-  &lt;h4&gt;Словник кавових термінів&lt;/h4&gt;
-  &lt;dl&gt;
-    &lt;dt&gt;&lt;b&gt;Еспресо&lt;/b&gt;&lt;/dt&gt;
-    &lt;dd&gt;Міцний напій, приготований пропусканням гарячої води під тиском крізь мелену каву.&lt;/dd&gt;
-    &lt;dt&gt;&lt;b&gt;Капучино&lt;/b&gt;&lt;/dt&gt;
-    &lt;dd&gt;Еспресо з гарячим молоком і густою молочною піною.&lt;/dd&gt;
-  &lt;/dl&gt;
-&lt;/section&gt;</code></pre>
+<pre class="code" data-src="https://raw.githubusercontent.com/nightweree/IK-43_appWEB-SokolanValerii-FIOT-2026/3ac0ef56288f2fc097b0410376a5ab94885acb07/index.html" data-from="&lt;section id=&quot;how&quot;&gt;" data-to="&lt;!-- ===== ФОРМА"></pre>
 <h3>Скріншот списків</h3>
 <figure><img src="lists.png" alt="Скріншот списків" class="shot"></figure>
 <h3>Теорія: теги та атрибути списків</h3>
@@ -473,7 +260,7 @@
 (у прикладі — підпункти бонусної програми).</p>
 
 </section>
-<section class="panel" id="mainpage">
+<section class="panel" id="l1-mainpage" data-lab="1">
 <h2>Головна сторінка WEB-застосунку</h2>
 
 <p>Жива сторінка: <a href="https://nightweree.github.io/IK-43_appWEB-SokolanValerii-FIOT-2026/" target="_blank">https://nightweree.github.io/IK-43_appWEB-SokolanValerii-FIOT-2026/</a></p>
@@ -483,239 +270,14 @@
 <figcaption>Рис. 2. Сторінка «Про застосунок» з описом предметної галузі та бізнес-логіки</figcaption></figure>
 
 </section>
-<section class="panel" id="maincode">
+<section class="panel" id="l1-maincode" data-lab="1">
 <h2>Код головної сторінки WEB-застосунку</h2>
 
-<p>Файл <code>index.html</code> репозиторію <a href="https://github.com/nightweree/IK-43_appWEB-SokolanValerii-FIOT-2026" target="_blank">IK-43_appWEB-SokolanValerii-FIOT-2026</a>:</p>
-<pre class="code"><code>&lt;!DOCTYPE html&gt;
-&lt;html lang=&quot;uk&quot;&gt;
-&lt;head&gt;
-  &lt;meta charset=&quot;UTF-8&quot;&gt;
-  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
-  &lt;meta name=&quot;description&quot; content=&quot;Кав&#x27;ярня Aroma — онлайн-замовлення кави з самовивозом&quot;&gt;
-  &lt;meta name=&quot;author&quot; content=&quot;Соколан Валерій, ІК-43&quot;&gt;
-  &lt;title&gt;Кав&#x27;ярня Aroma — онлайн-замовлення&lt;/title&gt;
-&lt;/head&gt;
-&lt;body bgcolor=&quot;#faf6f0&quot; text=&quot;#2a1810&quot; link=&quot;#8a4b24&quot; vlink=&quot;#5c3218&quot;&gt;
-
-  &lt;!-- ===== ШАПКА ===== --&gt;
-  &lt;header&gt;
-    &lt;table width=&quot;100%&quot; cellpadding=&quot;10&quot; cellspacing=&quot;0&quot; bgcolor=&quot;#3b2418&quot;&gt;
-      &lt;tr&gt;
-        &lt;td width=&quot;90&quot;&gt;
-          &lt;a href=&quot;index.html&quot; title=&quot;На головну&quot;&gt;
-            &lt;img src=&quot;logo.svg&quot; alt=&quot;Логотип кав&#x27;ярні Aroma&quot; width=&quot;70&quot; height=&quot;70&quot;&gt;
-          &lt;/a&gt;
-        &lt;/td&gt;
-        &lt;td&gt;
-          &lt;h1&gt;&lt;font color=&quot;#f3e6d3&quot;&gt;Кав&#x27;ярня Aroma&lt;/font&gt;&lt;/h1&gt;
-        &lt;/td&gt;
-        &lt;td align=&quot;right&quot;&gt;
-          &lt;nav&gt;
-            &lt;a href=&quot;#menu&quot;&gt;&lt;font color=&quot;#f3e6d3&quot;&gt;Меню&lt;/font&gt;&lt;/a&gt; |
-            &lt;a href=&quot;#prices&quot;&gt;&lt;font color=&quot;#f3e6d3&quot;&gt;Ціни&lt;/font&gt;&lt;/a&gt; |
-            &lt;a href=&quot;#how&quot;&gt;&lt;font color=&quot;#f3e6d3&quot;&gt;Як замовити&lt;/font&gt;&lt;/a&gt; |
-            &lt;a href=&quot;#order&quot;&gt;&lt;font color=&quot;#f3e6d3&quot;&gt;Замовлення&lt;/font&gt;&lt;/a&gt; |
-            &lt;a href=&quot;about.html&quot;&gt;&lt;font color=&quot;#d9a066&quot;&gt;&lt;b&gt;Про застосунок&lt;/b&gt;&lt;/font&gt;&lt;/a&gt;
-          &lt;/nav&gt;
-        &lt;/td&gt;
-      &lt;/tr&gt;
-    &lt;/table&gt;
-  &lt;/header&gt;
-
-  &lt;main&gt;
-    &lt;!-- ===== ГОЛОВНИЙ БАНЕР ===== --&gt;
-    &lt;section&gt;
-      &lt;p align=&quot;center&quot;&gt;
-        &lt;img src=&quot;hero.svg&quot; alt=&quot;Банер: чашка кави та напис «Замовляй онлайн — забирай без черги»&quot;
-             width=&quot;800&quot; height=&quot;320&quot; title=&quot;Кав&#x27;ярня Aroma&quot;&gt;
-      &lt;/p&gt;
-      &lt;h2 align=&quot;center&quot;&gt;Замовляй онлайн — забирай без черги&lt;/h2&gt;
-      &lt;p align=&quot;center&quot;&gt;
-        Оберіть напій, вкажіть час — і ваша кава буде готова саме тоді, коли ви прийдете.
-        Детальний опис предметної галузі та бізнес-логіки — на сторінці
-        &lt;a href=&quot;about.html&quot; target=&quot;_blank&quot; title=&quot;Опис предметного середовища&quot;&gt;«Про застосунок»&lt;/a&gt;.
-      &lt;/p&gt;
-    &lt;/section&gt;
-
-    &lt;hr&gt;
-
-    &lt;!-- ===== МЕНЮ (ЗОБРАЖЕННЯ) ===== --&gt;
-    &lt;section id=&quot;menu&quot;&gt;
-      &lt;h2&gt;Наше меню&lt;/h2&gt;
-      &lt;table width=&quot;100%&quot; cellpadding=&quot;8&quot;&gt;
-        &lt;tr align=&quot;center&quot;&gt;
-          &lt;td&gt;&lt;img src=&quot;espresso.svg&quot; alt=&quot;Еспресо&quot; width=&quot;160&quot; height=&quot;160&quot;&gt;&lt;h3&gt;Еспресо&lt;/h3&gt;&lt;/td&gt;
-          &lt;td&gt;&lt;img src=&quot;cappuccino.svg&quot; alt=&quot;Капучино&quot; width=&quot;160&quot; height=&quot;160&quot;&gt;&lt;h3&gt;Капучино&lt;/h3&gt;&lt;/td&gt;
-          &lt;td&gt;&lt;img src=&quot;latte.svg&quot; alt=&quot;Лате&quot; width=&quot;160&quot; height=&quot;160&quot;&gt;&lt;h3&gt;Лате&lt;/h3&gt;&lt;/td&gt;
-          &lt;td&gt;&lt;img src=&quot;matcha.svg&quot; alt=&quot;Матча лате&quot; width=&quot;160&quot; height=&quot;160&quot;&gt;&lt;h3&gt;Матча лате&lt;/h3&gt;&lt;/td&gt;
-        &lt;/tr&gt;
-      &lt;/table&gt;
-    &lt;/section&gt;
-
-    &lt;!-- ===== ТАБЛИЦЯ ЦІН ===== --&gt;
-    &lt;section id=&quot;prices&quot;&gt;
-      &lt;h2&gt;Ціни на напої&lt;/h2&gt;
-      &lt;table border=&quot;1&quot; cellpadding=&quot;8&quot; cellspacing=&quot;0&quot; width=&quot;100%&quot; bordercolor=&quot;#8a4b24&quot;&gt;
-        &lt;caption&gt;&lt;b&gt;Таблиця 1. Прайс-лист кав&#x27;ярні Aroma&lt;/b&gt;&lt;/caption&gt;
-        &lt;thead bgcolor=&quot;#e8d5bd&quot;&gt;
-          &lt;tr&gt;
-            &lt;th rowspan=&quot;2&quot;&gt;№&lt;/th&gt;
-            &lt;th rowspan=&quot;2&quot;&gt;Напій&lt;/th&gt;
-            &lt;th colspan=&quot;3&quot;&gt;Ціна за об&#x27;єм, грн&lt;/th&gt;
-            &lt;th rowspan=&quot;2&quot;&gt;Час приготування&lt;/th&gt;
-          &lt;/tr&gt;
-          &lt;tr&gt;
-            &lt;th&gt;S (250 мл)&lt;/th&gt;
-            &lt;th&gt;M (350 мл)&lt;/th&gt;
-            &lt;th&gt;L (450 мл)&lt;/th&gt;
-          &lt;/tr&gt;
-        &lt;/thead&gt;
-        &lt;tbody align=&quot;center&quot;&gt;
-          &lt;tr&gt;&lt;td&gt;1&lt;/td&gt;&lt;td align=&quot;left&quot;&gt;Еспресо&lt;/td&gt;&lt;td&gt;45&lt;/td&gt;&lt;td&gt;—&lt;/td&gt;&lt;td&gt;—&lt;/td&gt;&lt;td&gt;2 хв&lt;/td&gt;&lt;/tr&gt;
-          &lt;tr&gt;&lt;td&gt;2&lt;/td&gt;&lt;td align=&quot;left&quot;&gt;Американо&lt;/td&gt;&lt;td&gt;50&lt;/td&gt;&lt;td&gt;60&lt;/td&gt;&lt;td&gt;70&lt;/td&gt;&lt;td&gt;3 хв&lt;/td&gt;&lt;/tr&gt;
-          &lt;tr&gt;&lt;td&gt;3&lt;/td&gt;&lt;td align=&quot;left&quot;&gt;Капучино&lt;/td&gt;&lt;td&gt;60&lt;/td&gt;&lt;td&gt;72&lt;/td&gt;&lt;td&gt;84&lt;/td&gt;&lt;td&gt;4 хв&lt;/td&gt;&lt;/tr&gt;
-          &lt;tr&gt;&lt;td&gt;4&lt;/td&gt;&lt;td align=&quot;left&quot;&gt;Лате&lt;/td&gt;&lt;td&gt;65&lt;/td&gt;&lt;td&gt;78&lt;/td&gt;&lt;td&gt;90&lt;/td&gt;&lt;td&gt;4 хв&lt;/td&gt;&lt;/tr&gt;
-          &lt;tr&gt;&lt;td&gt;5&lt;/td&gt;&lt;td align=&quot;left&quot;&gt;Матча лате&lt;/td&gt;&lt;td&gt;80&lt;/td&gt;&lt;td&gt;95&lt;/td&gt;&lt;td&gt;110&lt;/td&gt;&lt;td&gt;5 хв&lt;/td&gt;&lt;/tr&gt;
-        &lt;/tbody&gt;
-        &lt;tfoot bgcolor=&quot;#f3e6d3&quot;&gt;
-          &lt;tr&gt;&lt;td colspan=&quot;6&quot; align=&quot;center&quot;&gt;&lt;i&gt;Альтернативне молоко (вівсяне, мигдальне) — +15 грн&lt;/i&gt;&lt;/td&gt;&lt;/tr&gt;
-        &lt;/tfoot&gt;
-      &lt;/table&gt;
-    &lt;/section&gt;
-
-    &lt;!-- ===== СПИСКИ ===== --&gt;
-    &lt;section id=&quot;how&quot;&gt;
-      &lt;h2&gt;Як зробити замовлення&lt;/h2&gt;
-      &lt;ol type=&quot;1&quot;&gt;
-        &lt;li&gt;Зареєструйтеся або увійдіть до особистого кабінету.&lt;/li&gt;
-        &lt;li&gt;Оберіть напій та його об&#x27;єм у меню.&lt;/li&gt;
-        &lt;li&gt;Додайте добавки (сироп, додатковий шот, альтернативне молоко).&lt;/li&gt;
-        &lt;li&gt;Вкажіть кав&#x27;ярню та час, коли заберете замовлення.&lt;/li&gt;
-        &lt;li&gt;Оплатіть онлайн і отримайте номер замовлення.&lt;/li&gt;
-      &lt;/ol&gt;
-
-      &lt;h3&gt;Чому обирають нас&lt;/h3&gt;
-      &lt;ul type=&quot;disc&quot;&gt;
-        &lt;li&gt;Без черги — замовлення готове до вашого приходу&lt;/li&gt;
-        &lt;li&gt;Свіже обсмаження зерна щотижня&lt;/li&gt;
-        &lt;li&gt;Бонусна програма:
-          &lt;ul type=&quot;circle&quot;&gt;
-            &lt;li&gt;кожна 10-та кава — безкоштовно;&lt;/li&gt;
-            &lt;li&gt;знижка 10% у день народження.&lt;/li&gt;
-          &lt;/ul&gt;
-        &lt;/li&gt;
-        &lt;li&gt;3 кав&#x27;ярні в Києві&lt;/li&gt;
-      &lt;/ul&gt;
-
-      &lt;h3&gt;Наші адреси&lt;/h3&gt;
-      &lt;ol type=&quot;A&quot;&gt;
-        &lt;li&gt;вул. Політехнічна, 14 (біля КПІ)&lt;/li&gt;
-        &lt;li&gt;просп. Берестейський, 37&lt;/li&gt;
-        &lt;li&gt;вул. Хрещатик, 22&lt;/li&gt;
-      &lt;/ol&gt;
-
-      &lt;h4&gt;Словник кавових термінів&lt;/h4&gt;
-      &lt;dl&gt;
-        &lt;dt&gt;&lt;b&gt;Еспресо&lt;/b&gt;&lt;/dt&gt;
-        &lt;dd&gt;Міцний напій, приготований пропусканням гарячої води під тиском крізь мелену каву.&lt;/dd&gt;
-        &lt;dt&gt;&lt;b&gt;Капучино&lt;/b&gt;&lt;/dt&gt;
-        &lt;dd&gt;Еспресо з гарячим молоком і густою молочною піною.&lt;/dd&gt;
-      &lt;/dl&gt;
-    &lt;/section&gt;
-
-    &lt;hr&gt;
-
-    &lt;!-- ===== ФОРМА ===== --&gt;
-    &lt;section id=&quot;order&quot;&gt;
-      &lt;h2&gt;Оформити замовлення&lt;/h2&gt;
-      &lt;form action=&quot;#&quot; method=&quot;post&quot; name=&quot;orderForm&quot;&gt;
-        &lt;fieldset&gt;
-          &lt;legend&gt;&lt;b&gt;Дані замовлення&lt;/b&gt;&lt;/legend&gt;
-          &lt;table cellpadding=&quot;6&quot;&gt;
-            &lt;tr&gt;
-              &lt;td&gt;&lt;label for=&quot;name&quot;&gt;Ім&#x27;я:&lt;/label&gt;&lt;/td&gt;
-              &lt;td&gt;&lt;input type=&quot;text&quot; id=&quot;name&quot; name=&quot;name&quot; placeholder=&quot;Ваше ім&#x27;я&quot; required&gt;&lt;/td&gt;
-            &lt;/tr&gt;
-            &lt;tr&gt;
-              &lt;td&gt;&lt;label for=&quot;phone&quot;&gt;Телефон:&lt;/label&gt;&lt;/td&gt;
-              &lt;td&gt;&lt;input type=&quot;tel&quot; id=&quot;phone&quot; name=&quot;phone&quot; placeholder=&quot;+380 XX XXX XX XX&quot; required&gt;&lt;/td&gt;
-            &lt;/tr&gt;
-            &lt;tr&gt;
-              &lt;td&gt;&lt;label for=&quot;email&quot;&gt;E-mail:&lt;/label&gt;&lt;/td&gt;
-              &lt;td&gt;&lt;input type=&quot;email&quot; id=&quot;email&quot; name=&quot;email&quot; placeholder=&quot;name@example.com&quot;&gt;&lt;/td&gt;
-            &lt;/tr&gt;
-            &lt;tr&gt;
-              &lt;td&gt;&lt;label for=&quot;drink&quot;&gt;Напій:&lt;/label&gt;&lt;/td&gt;
-              &lt;td&gt;
-                &lt;select id=&quot;drink&quot; name=&quot;drink&quot;&gt;
-                  &lt;option value=&quot;espresso&quot;&gt;Еспресо&lt;/option&gt;
-                  &lt;option value=&quot;americano&quot;&gt;Американо&lt;/option&gt;
-                  &lt;option value=&quot;cappuccino&quot; selected&gt;Капучино&lt;/option&gt;
-                  &lt;option value=&quot;latte&quot;&gt;Лате&lt;/option&gt;
-                  &lt;option value=&quot;matcha&quot;&gt;Матча лате&lt;/option&gt;
-                &lt;/select&gt;
-              &lt;/td&gt;
-            &lt;/tr&gt;
-            &lt;tr&gt;
-              &lt;td&gt;Об&#x27;єм:&lt;/td&gt;
-              &lt;td&gt;
-                &lt;input type=&quot;radio&quot; id=&quot;s&quot; name=&quot;size&quot; value=&quot;S&quot;&gt;&lt;label for=&quot;s&quot;&gt;S&lt;/label&gt;
-                &lt;input type=&quot;radio&quot; id=&quot;m&quot; name=&quot;size&quot; value=&quot;M&quot; checked&gt;&lt;label for=&quot;m&quot;&gt;M&lt;/label&gt;
-                &lt;input type=&quot;radio&quot; id=&quot;l&quot; name=&quot;size&quot; value=&quot;L&quot;&gt;&lt;label for=&quot;l&quot;&gt;L&lt;/label&gt;
-              &lt;/td&gt;
-            &lt;/tr&gt;
-            &lt;tr&gt;
-              &lt;td&gt;Добавки:&lt;/td&gt;
-              &lt;td&gt;
-                &lt;input type=&quot;checkbox&quot; id=&quot;syrup&quot; name=&quot;extras&quot; value=&quot;syrup&quot;&gt;&lt;label for=&quot;syrup&quot;&gt;Сироп&lt;/label&gt;
-                &lt;input type=&quot;checkbox&quot; id=&quot;shot&quot; name=&quot;extras&quot; value=&quot;shot&quot;&gt;&lt;label for=&quot;shot&quot;&gt;Додатковий шот&lt;/label&gt;
-                &lt;input type=&quot;checkbox&quot; id=&quot;oat&quot; name=&quot;extras&quot; value=&quot;oat&quot;&gt;&lt;label for=&quot;oat&quot;&gt;Вівсяне молоко&lt;/label&gt;
-              &lt;/td&gt;
-            &lt;/tr&gt;
-            &lt;tr&gt;
-              &lt;td&gt;&lt;label for=&quot;qty&quot;&gt;Кількість:&lt;/label&gt;&lt;/td&gt;
-              &lt;td&gt;&lt;input type=&quot;number&quot; id=&quot;qty&quot; name=&quot;qty&quot; min=&quot;1&quot; max=&quot;10&quot; value=&quot;1&quot;&gt;&lt;/td&gt;
-            &lt;/tr&gt;
-            &lt;tr&gt;
-              &lt;td&gt;&lt;label for=&quot;time&quot;&gt;Час отримання:&lt;/label&gt;&lt;/td&gt;
-              &lt;td&gt;&lt;input type=&quot;time&quot; id=&quot;time&quot; name=&quot;time&quot; required&gt;&lt;/td&gt;
-            &lt;/tr&gt;
-            &lt;tr&gt;
-              &lt;td&gt;&lt;label for=&quot;comment&quot;&gt;Коментар:&lt;/label&gt;&lt;/td&gt;
-              &lt;td&gt;&lt;textarea id=&quot;comment&quot; name=&quot;comment&quot; rows=&quot;3&quot; cols=&quot;35&quot; placeholder=&quot;Побажання до замовлення&quot;&gt;&lt;/textarea&gt;&lt;/td&gt;
-            &lt;/tr&gt;
-            &lt;tr&gt;
-              &lt;td&gt;&lt;/td&gt;
-              &lt;td&gt;
-                &lt;input type=&quot;submit&quot; value=&quot;Замовити&quot;&gt;
-                &lt;input type=&quot;reset&quot; value=&quot;Очистити&quot;&gt;
-              &lt;/td&gt;
-            &lt;/tr&gt;
-          &lt;/table&gt;
-        &lt;/fieldset&gt;
-      &lt;/form&gt;
-    &lt;/section&gt;
-  &lt;/main&gt;
-
-  &lt;!-- ===== ПІДВАЛ ===== --&gt;
-  &lt;footer&gt;
-    &lt;hr&gt;
-    &lt;p align=&quot;center&quot;&gt;
-      &lt;small&gt;
-        &amp;copy; 2026 Кав&#x27;ярня Aroma. Розробник: Соколан Валерій, група ІК-43, ФІОТ, кафедра ІСТ.&lt;br&gt;
-        &lt;a href=&quot;about.html&quot;&gt;Опис предметного середовища та бізнес-логіки&lt;/a&gt; |
-        &lt;a href=&quot;mailto:aroma@example.com&quot;&gt;aroma@example.com&lt;/a&gt;
-      &lt;/small&gt;
-    &lt;/p&gt;
-  &lt;/footer&gt;
-
-&lt;/body&gt;
-&lt;/html&gt;
-</code></pre>
+<p>Файл <code>index.html</code> (версія ЛР №1) репозиторію <a href="https://github.com/nightweree/IK-43_appWEB-SokolanValerii-FIOT-2026" target="_blank">IK-43_appWEB-SokolanValerii-FIOT-2026</a>:</p>
+<pre class="code" data-src="https://raw.githubusercontent.com/nightweree/IK-43_appWEB-SokolanValerii-FIOT-2026/3ac0ef56288f2fc097b0410376a5ab94885acb07/index.html"></pre>
 
 </section>
-<section class="panel" id="conclusions">
+<section class="panel" id="l1-conclusions" data-lab="1">
 <h2>Висновки</h2>
 
 <p>У ході виконання лабораторної роботи №1 було обрано предметну галузь — мережу кав'ярень з онлайн-замовленням
@@ -732,11 +294,653 @@
 Отримано практичні навички роботи з тегами та атрибутами HTML і системою контролю версій Git.</p>
 
 </section>
+<section class="panel" id="l2-topic" data-lab="2">
+<h2>Тема, мета, місце розташування</h2>
+
+<h3>Лабораторна робота №2</h3>
+<p><b>Тема:</b> Каскадні таблиці стилів. Селектори тегу, класу, ідентифікатора. Стильове оформлення текстових елементів в HTML-документах.</p>
+<p><b>Мета:</b> придбати практичні навички роботи з селекторами, ідентифікаторами, списками, різноманітними властивостями кольору і фону,
+зовнішніми та внутрішніми відступами, плаваючими елементами, оформленням текстових елементів.</p>
+<h3>Місце розташування</h3>
+<table class="links"><tr><th></th><th>Репозиторій</th><th>Жива сторінка</th></tr><tr><td>Власний WEB-застосунок</td><td><a href="https://github.com/nightweree/IK-43_appWEB-SokolanValerii-FIOT-2026" target="_blank">IK-43_appWEB-SokolanValerii-FIOT-2026</a></td><td><a href="https://nightweree.github.io/IK-43_appWEB-SokolanValerii-FIOT-2026/" target="_blank">жива сторінка</a></td></tr><tr><td>Резюме</td><td><a href="https://github.com/nightweree/IK-43_RESUME-SokolanValerii-FIOT-2026" target="_blank">IK-43_RESUME-SokolanValerii-FIOT-2026</a></td><td><a href="https://nightweree.github.io/IK-43_RESUME-SokolanValerii-FIOT-2026/" target="_blank">жива сторінка</a></td></tr><tr><td>Звітний HTML-документ</td><td><a href="https://github.com/nightweree/IK-43_appRECORD-SokolanValerii-FIOT-2026" target="_blank">IK-43_appRECORD-SokolanValerii-FIOT-2026</a></td><td><a href="https://nightweree.github.io/IK-43_appRECORD-SokolanValerii-FIOT-2026/" target="_blank">жива сторінка</a></td></tr></table>
+<p>Стилі WEB-застосунку винесено в окремий файл <a href="https://github.com/nightweree/IK-43_appWEB-SokolanValerii-FIOT-2026/blob/main/css/style.css" target="_blank">css/style.css</a>,
+який підключається тегом <code>&lt;link rel="stylesheet" href="css/style.css"&gt;</code> (зовнішня таблиця стилів).</p>
+
+</section>
+<section class="panel" id="l2-tag" data-lab="2">
+<h2>Селектори тегу</h2>
+
+<p>Селектор тегу застосовує стиль до <b>усіх</b> елементів з указаним ім'ям тегу.</p>
+<h4>HTML-код</h4>
+<pre class="code"><code>&lt;body&gt;
+  &lt;h1 class=&quot;hero-title&quot;&gt;Замовляй онлайн — &lt;br&gt;&lt;span&gt;забирай без черги&lt;/span&gt;&lt;/h1&gt;
+  &lt;a href=&quot;#order&quot;&gt;Оформити замовлення&lt;/a&gt;
+  &lt;img src=&quot;images/espresso.svg&quot; alt=&quot;Еспресо&quot;&gt;
+&lt;/body&gt;</code></pre>
+<h4>CSS-код</h4>
+<pre class="code" data-src="https://raw.githubusercontent.com/nightweree/IK-43_appWEB-SokolanValerii-FIOT-2026/main/css/style.css" data-from="/* ---------- Селектори тегу ---------- */" data-to="/* ---------- Селектор ідентифікатора"></pre>
+<h4>Відображення у браузері</h4>
+<iframe class="preview" data-src="https://nightweree.github.io/IK-43_appWEB-SokolanValerii-FIOT-2026/#hero" style="height:380px;width:100%" title="Селектори тегу" loading="lazy"></iframe>
+
+</section>
+<section class="panel" id="l2-class" data-lab="2">
+<h2>Селектори класів</h2>
+
+<p>Селектор класу (<code>.назва</code>) застосовує стиль до всіх елементів, у яких атрибут <code>class</code> містить цю назву.
+Один елемент може мати кілька класів, наприклад <code>class="btn btn--ghost"</code>.</p>
+<h4>HTML-код</h4>
+<pre class="code"><code>&lt;article class=&quot;card reveal&quot; data-category=&quot;milk&quot;&gt;
+  &lt;img src=&quot;images/cappuccino.svg&quot; alt=&quot;Капучино&quot;&gt;
+  &lt;h3&gt;Капучино&lt;/h3&gt;
+  &lt;p&gt;Еспресо з молоком і ніжною пінкою.&lt;/p&gt;
+  &lt;span class=&quot;price&quot;&gt;від 60 грн&lt;/span&gt;
+&lt;/article&gt;
+
+&lt;a href=&quot;#order&quot; class=&quot;btn&quot;&gt;Оформити замовлення&lt;/a&gt;
+&lt;a href=&quot;about.html&quot; class=&quot;btn btn--ghost&quot;&gt;Про застосунок&lt;/a&gt;</code></pre>
+<h4>CSS-код</h4>
+<pre class="code" data-src="https://raw.githubusercontent.com/nightweree/IK-43_appWEB-SokolanValerii-FIOT-2026/main/css/style.css" data-from="/* ---------- Селектори класу ---------- */" data-to="/* ---------- Шапка"></pre>
+<pre class="code" data-src="https://raw.githubusercontent.com/nightweree/IK-43_appWEB-SokolanValerii-FIOT-2026/main/css/style.css" data-from="/* ---------- Картки меню (grid) ---------- */" data-to="/* Сусідній селектор"></pre>
+<h4>Відображення у браузері</h4>
+<iframe class="preview" data-src="https://nightweree.github.io/IK-43_appWEB-SokolanValerii-FIOT-2026/#menu" style="height:460px;width:100%" title="Селектори класу" loading="lazy"></iframe>
+
+</section>
+<section class="panel" id="l2-id" data-lab="2">
+<h2>Селектори ідентифікаторів</h2>
+
+<p>Селектор ідентифікатора (<code>#назва</code>) застосовується до <b>одного</b> елемента з атрибутом <code>id</code>.
+Ідентифікатор має бути унікальним на сторінці; він також використовується для внутрішніх посилань (закладок) і в JavaScript.</p>
+<h4>HTML-код</h4>
+<pre class="code"><code>&lt;header class=&quot;site-header&quot; id=&quot;top&quot;&gt; ... &lt;/header&gt;
+&lt;section class=&quot;hero&quot; id=&quot;hero&quot;&gt; ... &lt;/section&gt;
+&lt;section class=&quot;section section--alt&quot; id=&quot;order&quot;&gt;
+  &lt;form ...&gt;&lt;fieldset&gt; ... &lt;/fieldset&gt;&lt;/form&gt;
+&lt;/section&gt;</code></pre>
+<h4>CSS-код</h4>
+<pre class="code" data-src="https://raw.githubusercontent.com/nightweree/IK-43_appWEB-SokolanValerii-FIOT-2026/main/css/style.css" data-from="/* ---------- Селектор ідентифікатора ---------- */" data-to="/* ---------- Селектори класу"></pre>
+<h4>Відображення у браузері</h4>
+<iframe class="preview" data-src="https://nightweree.github.io/IK-43_appWEB-SokolanValerii-FIOT-2026/#order" style="height:460px;width:100%" title="Селектори ідентифікаторів" loading="lazy"></iframe>
+
+</section>
+<section class="panel" id="l2-other" data-lab="2">
+<h2>Інші селектори</h2>
+
+<table class="data">
+  <tr><th>Селектор</th><th>Приклад</th><th>Що робить</th></tr>
+  <tr><td>Універсальний</td><td><code>*, *::before, *::after</code></td><td>box-sizing для всіх елементів</td></tr>
+  <tr><td>Дочірній</td><td><code>.nav-list &gt; li &gt; a</code></td><td>лише посилання — прямі нащадки пунктів меню</td></tr>
+  <tr><td>Сусідній</td><td><code>.card h3 + p</code></td><td>абзац, що йде одразу після заголовка картки</td></tr>
+  <tr><td>Нащадка</td><td><code>.hero-title span</code></td><td>span будь-якої вкладеності в заголовку</td></tr>
+  <tr><td>Атрибута</td><td><code>.card[data-category="special"]</code>, <code>input[type="email"]</code></td><td>елементи з певним значенням атрибута</td></tr>
+  <tr><td>Псевдокласи</td><td><code>:hover</code>, <code>:focus-visible</code>, <code>:nth-child(even)</code></td><td>стан або позиція елемента</td></tr>
+  <tr><td>Псевдоелементи</td><td><code>::before</code>, <code>::after</code>, <code>::marker</code></td><td>генерований вміст, маркери списку</td></tr>
+</table>
+<h4>CSS-код</h4>
+<pre class="code" data-src="https://raw.githubusercontent.com/nightweree/IK-43_appWEB-SokolanValerii-FIOT-2026/main/css/style.css" data-from="/* ---------- Універсальний селектор ---------- */" data-to="/* ---------- Селектори тегу"></pre>
+<pre class="code" data-src="https://raw.githubusercontent.com/nightweree/IK-43_appWEB-SokolanValerii-FIOT-2026/main/css/style.css" data-from="/* Дочірній селектор" data-to=".nav-list &gt; li &gt; a:hover"></pre>
+<pre class="code" data-src="https://raw.githubusercontent.com/nightweree/IK-43_appWEB-SokolanValerii-FIOT-2026/main/css/style.css" data-from="/* Сусідній селектор" data-to="/* ---------- Таблиця"></pre>
+<h4>Відображення у браузері</h4>
+<iframe class="preview" data-src="https://nightweree.github.io/IK-43_appWEB-SokolanValerii-FIOT-2026/#menu" style="height:440px;width:100%" title="Інші селектори" loading="lazy"></iframe>
+
+</section>
+<section class="panel" id="l2-css" data-lab="2">
+<h2>CSS: Шрифти, Текст, Таблиці, Фон, Контур, Списки, CSS Просунутий</h2>
+
+<table class="data">
+  <tr><th>Група</th><th>Використані властивості</th></tr>
+  <tr><td>Шрифти</td><td><code>font-family</code> (Segoe UI для тексту, Georgia для заголовків), <code>font-size</code> у rem і <code>clamp()</code>, <code>font-weight</code>, <code>font-style</code></td></tr>
+  <tr><td>Текст</td><td><code>color</code>, <code>line-height</code>, <code>letter-spacing</code>, <code>text-align</code>, <code>text-shadow</code>, <code>text-decoration: underline wavy</code>, <code>text-transform</code></td></tr>
+  <tr><td>Фон</td><td><code>background-color</code>, <code>linear-gradient()</code>, напівпрозорі кольори <code>rgba()</code></td></tr>
+  <tr><td>Контур</td><td><code>outline</code> і <code>outline-offset</code> для фокусу кнопок і картки-новинки, <code>border</code>, <code>border-radius</code>, <code>box-shadow</code></td></tr>
+  <tr><td>Таблиці</td><td><code>border-collapse</code>, <code>caption-side</code>, «зебра» <code>tr:nth-child(even)</code>, підсвічування <code>tr:hover</code></td></tr>
+  <tr><td>Списки</td><td><code>list-style-type</code>, власні лічильники <code>counter-reset / counter-increment</code>, <code>::marker</code>, багаторівневий список</td></tr>
+  <tr><td>CSS просунутий</td><td>змінні <code>:root { --coffee }</code>, <code>transition</code>, <code>transform</code>, <code>@keyframes</code>, <code>clamp()</code>, <code>min()</code>, псевдоелементи</td></tr>
+</table>
+<h4>Таблиці</h4>
+<pre class="code" data-src="https://raw.githubusercontent.com/nightweree/IK-43_appWEB-SokolanValerii-FIOT-2026/main/css/style.css" data-from="/* ---------- Таблиця ---------- */" data-to="/* ---------- Списки"></pre>
+<iframe class="preview" data-src="https://nightweree.github.io/IK-43_appWEB-SokolanValerii-FIOT-2026/#prices" style="height:420px;width:100%" title="Таблиця" loading="lazy"></iframe>
+<h4>Списки (у т. ч. багаторівневі)</h4>
+<pre class="code" data-src="https://raw.githubusercontent.com/nightweree/IK-43_appWEB-SokolanValerii-FIOT-2026/main/css/style.css" data-from="/* ---------- Списки ---------- */" data-to="/* ---------- Форма"></pre>
+<iframe class="preview" data-src="https://nightweree.github.io/IK-43_appWEB-SokolanValerii-FIOT-2026/#how" style="height:460px;width:100%" title="Списки" loading="lazy"></iframe>
+<h4>CSS просунутий: змінні та анімації</h4>
+<pre class="code" data-src="https://raw.githubusercontent.com/nightweree/IK-43_appWEB-SokolanValerii-FIOT-2026/main/css/style.css" data-from="/* ---------- CSS-змінні (CSS просунутий) ---------- */" data-to="/* ---------- Універсальний селектор"></pre>
+<pre class="code" data-src="https://raw.githubusercontent.com/nightweree/IK-43_appWEB-SokolanValerii-FIOT-2026/main/css/style.css" data-from="/* ---------- Анімації ---------- */" data-to="/* ===="></pre>
+
+</section>
+<section class="panel" id="l2-resume" data-lab="2">
+<h2>Резюме</h2>
+
+<p>Стильове оформлення резюме: двоколонковий макет на CSS Grid, ліва колонка з фото, контактами та шкалами навичок
+(псевдоелемент <code>::after</code> + CSS-змінна <code>--level</code>), права — про мене, освіта, проєкти.</p>
+<p>Репозиторій: <a href="https://github.com/nightweree/IK-43_RESUME-SokolanValerii-FIOT-2026" target="_blank">IK-43_RESUME-SokolanValerii-FIOT-2026</a> · жива сторінка: <a href="https://nightweree.github.io/IK-43_RESUME-SokolanValerii-FIOT-2026/" target="_blank">https://nightweree.github.io/IK-43_RESUME-SokolanValerii-FIOT-2026/</a></p>
+<iframe class="preview" data-src="https://nightweree.github.io/IK-43_RESUME-SokolanValerii-FIOT-2026/" style="height:640px;width:100%" title="Резюме" loading="lazy"></iframe>
+<h4>HTML-код</h4>
+<pre class="code" data-src="https://raw.githubusercontent.com/nightweree/IK-43_RESUME-SokolanValerii-FIOT-2026/main/index.html"></pre>
+<h4>CSS-код</h4>
+<pre class="code" data-src="https://raw.githubusercontent.com/nightweree/IK-43_RESUME-SokolanValerii-FIOT-2026/main/style.css"></pre>
+
+</section>
+<section class="panel" id="l2-report" data-lab="2">
+<h2>Звітний HTML-документ</h2>
+
+<p>Виконано верстку та стильове оформлення звітного HTML-документа за орієнтовним макетом: шапка з назвою дисципліни, ФІОТ ІСТ,
+виконавцем і фото; вкладки лабораторних робіт №1–9; меню розділів ліворуч і область виведення інформації праворуч.</p>
+<ul>
+  <li><code>index.html</code> — структура звіту;</li>
+  <li><code>report.css</code> — стилі (flexbox для вкладок, grid для двоколонкового макета);</li>
+  <li><code>report.js</code> — перемикання розділів і завантаження програмного коду з репозиторіїв.</li>
+</ul>
+<pre class="code" data-src="https://raw.githubusercontent.com/nightweree/IK-43_appRECORD-SokolanValerii-FIOT-2026/main/report.css"></pre>
+
+</section>
+<section class="panel" id="l2-conclusions" data-lab="2">
+<h2>Висновки</h2>
+
+<p>У лабораторній роботі №2 вивчено каскадні таблиці стилів. Усі стилі WEB-застосунку винесено в зовнішній файл <code>css/style.css</code>.
+Застосовано селектори тегу, класу, ідентифікатора, а також універсальний, дочірній, сусідній селектори, селектор нащадка, атрибута,
+псевдокласи та псевдоелементи.</p>
+<p>Виконано оформлення текстових елементів: шрифти, колір і тінь тексту, фон і градієнти, контури, стилізація таблиць і багаторівневих списків,
+використано CSS-змінні, переходи та анімації. Зверстано та стилізовано резюме і звітний HTML-документ, результати опубліковано на GitHub Pages.</p>
+
+</section>
+<section class="panel" id="l3-topic" data-lab="3">
+<h2>Тема, мета, місце розташування</h2>
+
+<h3>Лабораторна робота №3</h3>
+<p><b>Тема:</b> Верстка HTML-документу. Блокова верстка. Верстка засобами CSS та FLEXBOX. Адаптивна верстка. Медіа-запити. Метатег viewport.</p>
+<p><b>Мета:</b> придбати практичні навички верстки сторінок засобами CSS, верстки на основі плаваючих елементів, з'ясувати переваги та недоліки
+типів макетів веб-сторінок; придбати практичні навички верстки сторінок засобами CSS та FLEXBOX.</p>
+<h3>Місце розташування</h3>
+<table class="links"><tr><th></th><th>Репозиторій</th><th>Жива сторінка</th></tr><tr><td>Власний WEB-застосунок</td><td><a href="https://github.com/nightweree/IK-43_appWEB-SokolanValerii-FIOT-2026" target="_blank">IK-43_appWEB-SokolanValerii-FIOT-2026</a></td><td><a href="https://nightweree.github.io/IK-43_appWEB-SokolanValerii-FIOT-2026/" target="_blank">жива сторінка</a></td></tr><tr><td>Звітний HTML-документ</td><td><a href="https://github.com/nightweree/IK-43_appRECORD-SokolanValerii-FIOT-2026" target="_blank">IK-43_appRECORD-SokolanValerii-FIOT-2026</a></td><td><a href="https://nightweree.github.io/IK-43_appRECORD-SokolanValerii-FIOT-2026/" target="_blank">жива сторінка</a></td></tr><tr><td>Самостійні роботи</td><td><a href="https://github.com/nightweree/IK-43_INDEPENDENT-SokolanValerii-FIOT-2026" target="_blank">IK-43_INDEPENDENT-SokolanValerii-FIOT-2026</a></td><td><a href="https://nightweree.github.io/IK-43_INDEPENDENT-SokolanValerii-FIOT-2026/" target="_blank">жива сторінка</a></td></tr></table>
+<p>Варіанти: Завдання №2 — таблична верстка варіант <b>7</b>, блокова верстка варіант <b>8</b> (№17 у списку групи);
+Завдання №3 — варіант <b>7</b>.</p>
+
+</section>
+<section class="panel" id="l3-layout" data-lab="3">
+<h2>Завдання №1. Макет власного сайту</h2>
+
+<p>Для WEB-застосунку «Кав'ярня Aroma» використано <b>адаптивний (комбінований) тип макета</b>:</p>
+<ul>
+  <li>контейнер <code>.container</code> має гумову ширину <code>min(100% - 2rem, 72rem)</code> — на великих екранах обмежується максимумом
+      і центрується, на малих займає всю ширину (поєднання фіксованого та гумового макета);</li>
+  <li>розміри шрифтів і відступів задано у відносних одиницях <code>rem</code>, <code>em</code>, <code>%</code>, <code>vw</code>, <code>vh</code>
+      та функцією <code>clamp()</code> — еластичність;</li>
+  <li>медіа-запити перебудовують сітку для десктопа, планшета та смартфона — адаптивність.</li>
+</ul>
+<h4>Структура сторінки</h4>
+<pre class="code"><code>header.site-header   — логотип + навігація (бургер-меню на ≤1023px)
+main
+  section.hero        — flexbox: текст + зображення
+  section#menu        — CSS Grid: 4 → 2 → 1 картки
+  section#prices      — таблиця цін (горизонтальна прокрутка на телефоні)
+  section#how         — flexbox: дві колонки зі списками
+  section#order       — форма, CSS Grid 2 → 1 колонки
+footer.site-footer    — контакти, flexbox
+div.modal             — вікно авторизації (ЛР №4)</code></pre>
+
+</section>
+<section class="panel" id="l3-site" data-lab="3">
+<h2>Верстка власного сайту</h2>
+
+<h4>3.1. Семантичні компоненти інтерфейсу</h4>
+<ul>
+  <li><code>&lt;header&gt;</code> з логотипом і навігаційним меню <code>&lt;nav&gt;</code>;</li>
+  <li><code>&lt;main&gt;</code> з секціями <code>&lt;section&gt;</code> та інформаційними картками <code>&lt;article class="card"&gt;</code>;</li>
+  <li><code>&lt;footer&gt;</code> з контактною інформацією <code>&lt;address&gt;</code>.</li>
+</ul>
+<h4>3.2. Функціонально-стилістичні вимоги</h4>
+<table class="data">
+  <tr><th>Вимога</th><th>Реалізація</th></tr>
+  <tr><td>Бургер-меню</td><td>кнопка <code>.burger</code> (3 смужки → хрестик), меню <code>.main-nav</code> плавно розгортається через <code>max-height</code>; логіка в <code>js/main.js</code></td></tr>
+  <tr><td>Адаптивна сітка</td><td>картки — CSS Grid <code>repeat(4, 1fr)</code> → 2 → 1; hero, списки, підвал — flexbox з <code>flex-wrap</code></td></tr>
+  <tr><td>Медіа-запити</td><td>брейкпоінти 1024px і 600px, орієнтація <code>(orientation: landscape)</code>, <code>prefers-reduced-motion</code></td></tr>
+  <tr><td>Відносні одиниці</td><td><code>rem</code>, <code>em</code>, <code>%</code>, <code>vw</code> (у <code>clamp()</code>), <code>vh</code> (у резюме)</td></tr>
+  <tr><td>Ефекти та анімації</td><td>поява блоків при прокрутці (IntersectionObserver + transition), підйом карток при наведенні, анімована лінія під пунктами меню, поява модального вікна <code>@keyframes pop</code></td></tr>
+</table>
+<h4>3.3. Файлова структура</h4>
+<pre class="code"><code>IK-43_appWEB-SokolanValerii-FIOT-2026/
+├── index.html        — головна сторінка
+├── about.html        — опис предметної галузі та бізнес-логіки
+├── css/
+│   └── style.css     — усі стилі
+├── js/
+│   ├── main.js       — бургер-меню, анімація появи
+│   └── auth.js       — вікно авторизації (ЛР №4)
+└── images/           — логотип, банер, зображення напоїв (SVG)</code></pre>
+
+</section>
+<section class="panel" id="l3-screens" data-lab="3">
+<h2>Головна сторінка: десктоп, планшет, смартфон</h2>
+
+<p>Жива сторінка: <a href="https://nightweree.github.io/IK-43_appWEB-SokolanValerii-FIOT-2026/" target="_blank">https://nightweree.github.io/IK-43_appWEB-SokolanValerii-FIOT-2026/</a></p>
+<h4>Десктопна версія (≥ 1024px)</h4>
+<iframe class="preview" data-src="https://nightweree.github.io/IK-43_appWEB-SokolanValerii-FIOT-2026/" style="height:560px;width:100%" title="Десктоп" loading="lazy"></iframe>
+<h4>Планшетна (768px) та мобільна (390px) версії</h4>
+<div class="preview-row">
+  <div class="device"><div style="zoom:.6"><iframe class="preview" data-src="https://nightweree.github.io/IK-43_appWEB-SokolanValerii-FIOT-2026/" style="height:1000px;width:768px" title="Планшет" loading="lazy"></iframe></div>Планшет 768px (масштаб 60%)</div>
+  <div class="device"><iframe class="preview" data-src="https://nightweree.github.io/IK-43_appWEB-SokolanValerii-FIOT-2026/" style="height:760px;width:390px" title="Смартфон" loading="lazy"></iframe>Смартфон 390px</div>
+</div>
+
+</section>
+<section class="panel" id="l3-code" data-lab="3">
+<h2>HTML та CSS код головної сторінки</h2>
+
+<h4>index.html</h4>
+<pre class="code" data-src="https://raw.githubusercontent.com/nightweree/IK-43_appWEB-SokolanValerii-FIOT-2026/main/index.html"></pre>
+<h4>css/style.css</h4>
+<pre class="code" data-src="https://raw.githubusercontent.com/nightweree/IK-43_appWEB-SokolanValerii-FIOT-2026/main/css/style.css"></pre>
+<h4>js/main.js</h4>
+<pre class="code" data-src="https://raw.githubusercontent.com/nightweree/IK-43_appWEB-SokolanValerii-FIOT-2026/main/js/main.js"></pre>
+
+</section>
+<section class="panel" id="l3-task2" data-lab="3">
+<h2>Завдання №2. Таблична та блокова верстка</h2>
+
+<h3>Розмітка за допомогою таблиці — варіант 7</h3>
+<p>Блоки: 1 — шапка, 2 — ліва колонка, 4 — основний вміст, 5 — права колонка, 3 — підвал. Шапка й підвал об'єднують 3 комірки (<code>colspan="3"</code>).</p>
+<h4>Фіксована таблична верстка</h4>
+<p>Ширина таблиці та колонок задана в пікселях (<code>width: 900px</code>) — макет не змінюється при зміні розміру вікна.</p>
+<iframe class="preview" data-src="https://nightweree.github.io/IK-43_appRECORD-SokolanValerii-FIOT-2026/lab3/table-fixed.html" style="height:460px;width:100%" title="Фіксована таблична" loading="lazy"></iframe>
+<pre class="code" data-src="https://raw.githubusercontent.com/nightweree/IK-43_appRECORD-SokolanValerii-FIOT-2026/main/lab3/table-fixed.html"></pre>
+<h4>Гумова таблична верстка</h4>
+<p>Ширини задані у відсотках (<code>90%</code>, <code>18%</code>, <code>64%</code>) — макет розтягується разом із вікном.</p>
+<iframe class="preview" data-src="https://nightweree.github.io/IK-43_appRECORD-SokolanValerii-FIOT-2026/lab3/table-fluid.html" style="height:460px;width:100%" title="Гумова таблична" loading="lazy"></iframe>
+<pre class="code" data-src="https://raw.githubusercontent.com/nightweree/IK-43_appRECORD-SokolanValerii-FIOT-2026/main/lab3/table-fluid.html" data-from="&lt;style&gt;" data-to="&lt;/style&gt;"></pre>
+<h3>Розмітка за допомогою блоків (плаваючих елементів) — варіант 8</h3>
+<p>Блоки: 1 — шапка, 2 — ліва колонка, 5 — навігаційна смуга над вмістом, 4 — вміст, 3 — підвал. Колонки — <code>float: left</code>, підвал — <code>clear: both</code>.</p>
+<h4>Фіксована блокова верстка</h4>
+<iframe class="preview" data-src="https://nightweree.github.io/IK-43_appRECORD-SokolanValerii-FIOT-2026/lab3/float-fixed.html" style="height:600px;width:100%" title="Фіксована блокова" loading="lazy"></iframe>
+<pre class="code" data-src="https://raw.githubusercontent.com/nightweree/IK-43_appRECORD-SokolanValerii-FIOT-2026/main/lab3/float-fixed.html"></pre>
+<h4>Гумова блокова верстка</h4>
+<iframe class="preview" data-src="https://nightweree.github.io/IK-43_appRECORD-SokolanValerii-FIOT-2026/lab3/float-fluid.html" style="height:600px;width:100%" title="Гумова блокова" loading="lazy"></iframe>
+<pre class="code" data-src="https://raw.githubusercontent.com/nightweree/IK-43_appRECORD-SokolanValerii-FIOT-2026/main/lab3/float-fluid.html" data-from="&lt;style&gt;" data-to="&lt;/style&gt;"></pre>
+
+</section>
+<section class="panel" id="l3-task3" data-lab="3">
+<h2>Завдання №3. Верстка засобами CSS та FLEXBOX — варіант 7</h2>
+
+<p>Сторінка школи програмування (курс REACT) зверстана на flexbox: навігація, блок програми курсу (3 flex-колонки),
+картки тарифів (<code>display: flex; flex-wrap: wrap</code>), банер розстрочки (<code>justify-content: space-between</code>),
+сітка партнерів, картки популярних курсів, футер.</p>
+<p><a href="https://nightweree.github.io/IK-43_appRECORD-SokolanValerii-FIOT-2026/lab3/flexbox.html" target="_blank">Відкрити сторінку окремо</a></p>
+<iframe class="preview" data-src="https://nightweree.github.io/IK-43_appRECORD-SokolanValerii-FIOT-2026/lab3/flexbox.html" style="height:700px;width:100%" title="Flexbox варіант 7" loading="lazy"></iframe>
+<h4>HTML та CSS код</h4>
+<pre class="code" data-src="https://raw.githubusercontent.com/nightweree/IK-43_appRECORD-SokolanValerii-FIOT-2026/main/lab3/flexbox.html"></pre>
+<h4>Особливості макета</h4>
+<ul>
+  <li>кожна секція — flex-контейнер; елементи мають <code>flex: 1 1 14rem</code>, тому автоматично переносяться на новий рядок на вузьких екранах;</li>
+  <li>картки тарифів — вертикальні flex-контейнери (<code>flex-direction: column</code>), список займає вільне місце (<code>flex: 1</code>), тому кнопки вирівняні по низу;</li>
+  <li>великі контурні написи — <code>-webkit-text-stroke</code> з прозорим кольором тексту;</li>
+  <li>мітка «СТАЦІОНАР» — <code>clip-path: polygon()</code>.</li>
+</ul>
+
+</section>
+<section class="panel" id="l3-adaptive" data-lab="3">
+<h2>Адаптивна верстка: медіа-запити та CSS-правила</h2>
+
+<p>Метатег <code>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</code> вказує мобільному браузеру
+використовувати реальну ширину екрана. Обрані брейкпоінти:</p>
+<table class="data">
+  <tr><th>Версія</th><th>Умова</th><th>Що змінюється</th></tr>
+  <tr><td>Десктопна</td><td>≥ 1024px (стилі за замовчуванням)</td><td>горизонтальне меню, 4 картки в ряд, форма у 2 колонки</td></tr>
+  <tr><td>Планшетна</td><td><code>(min-width: 600px) and (max-width: 1023.98px)</code></td><td>бургер-меню, 2 картки в ряд, hero у стовпчик по центру</td></tr>
+  <tr><td>Мобільна</td><td><code>(max-width: 599.98px)</code></td><td>1 картка в ряд, форма в 1 колонку, менші відступи й шрифт таблиці</td></tr>
+</table>
+<p><b>Логічні оператори:</b> <code>and</code> — діапазон ширин для планшета; кома (<code>,</code>) — «або»: ховаємо банер у ландшафтній орієнтації з малою висотою
+<i>або</i> на дуже вузьких екранах; <code>not</code> — <code>@media not print</code>.</p>
+<pre class="code" data-src="https://raw.githubusercontent.com/nightweree/IK-43_appWEB-SokolanValerii-FIOT-2026/main/css/style.css" data-from="/* =========================================================
+   АДАПТИВНА ВЕРСТКА"></pre>
+
+</section>
+<section class="panel" id="l3-conclusions" data-lab="3">
+<h2>Висновки</h2>
+
+<p>У лабораторній роботі №3 вдосконалено макет WEB-застосунку і виконано його адаптивну верстку: семантичні компоненти header, main, section,
+article, footer; бургер-меню для малих екранів; адаптивна сітка карток на CSS Grid і блоки на flexbox; медіа-запити з логічними операторами
+для десктопної, планшетної та мобільної версій; відносні одиниці виміру; анімації появи контенту та станів при наведенні. Проєкт отримав
+логічну файлову структуру (css/, js/, images/).</p>
+<p>За варіантами виконано фіксовану й гумову табличну верстку (варіант 7) та фіксовану й гумову блокову верстку на плаваючих елементах
+(варіант 8). Фіксований макет простий і передбачуваний, але не пристосовується до екрана; гумовий заповнює доступну ширину, але на дуже
+широких екранах рядки тексту стають задовгими. Таблична верстка застаріла — таблиці призначені для даних. Сторінку варіанта 7 Завдання №3
+зверстано засобами flexbox, що дозволило легко вирівнювати й переносити елементи без плаваючих блоків.</p>
+
+</section>
+<section class="panel" id="l4-topic" data-lab="4">
+<h2>Тема, мета, місце розташування</h2>
+
+<h3>Лабораторна робота №4</h3>
+<p><b>Тема:</b> Основи JavaScript у HTML-документі. Шаблонні рядки. Керування порядком обчислень. Масиви. Методи масивів. Функції.</p>
+<p><b>Мета:</b> придбати практичні навички роботи з конструкціями мови JS, масивами та функціями у js-сценаріях.</p>
+<h3>Місце розташування</h3>
+<table class="links"><tr><th></th><th>Репозиторій</th><th>Жива сторінка</th></tr><tr><td>Власний WEB-застосунок</td><td><a href="https://github.com/nightweree/IK-43_appWEB-SokolanValerii-FIOT-2026" target="_blank">IK-43_appWEB-SokolanValerii-FIOT-2026</a></td><td><a href="https://nightweree.github.io/IK-43_appWEB-SokolanValerii-FIOT-2026/" target="_blank">жива сторінка</a></td></tr><tr><td>Звітний HTML-документ</td><td><a href="https://github.com/nightweree/IK-43_appRECORD-SokolanValerii-FIOT-2026" target="_blank">IK-43_appRECORD-SokolanValerii-FIOT-2026</a></td><td><a href="https://nightweree.github.io/IK-43_appRECORD-SokolanValerii-FIOT-2026/" target="_blank">жива сторінка</a></td></tr><tr><td>WEB-застосунок із завданнями (JS)</td><td><a href="https://github.com/nightweree/LR_IK-43_Sokolan" target="_blank">LR_IK-43_Sokolan</a></td><td><a href="https://nightweree.github.io/LR_IK-43_Sokolan/" target="_blank">жива сторінка</a></td></tr></table>
+<p>Завдання записані у файл <a href="https://github.com/nightweree/LR_IK-43_Sokolan/blob/main/js/lesson-4.js" target="_blank">js/lesson-4.js</a>, підключений до
+<code>index.html</code> тегом <code>&lt;script src="js/lesson-4.js"&gt;&lt;/script&gt;</code>. Номер у списку групи — 17
+(непарний), тому завдання 1–6 виконано з колонки «непарні номери», завдання 7 і 9 — варіант 7.</p>
+
+</section>
+<section class="panel" id="l4-task1" data-lab="4">
+<h2>Завдання №1 (prompt(), alert())</h2>
+
+<div class="task-cond"><b>Умова:</b> Ввести число через prompt(), вивести його в консоль шаблонним рядком і визначити знак числа (alert). Повна умова — у коментарях програмного коду.</div>
+<h4>Програмний код</h4>
+<pre class="code" data-src="https://raw.githubusercontent.com/nightweree/LR_IK-43_Sokolan/main/js/lesson-4.js" data-from="// ЗАВДАННЯ 1" data-to="// ЗАВДАННЯ 2"></pre>
+<h4>Результат виконання</h4>
+<p>Введено 80 → alert «Число додатнє».</p>
+<div class="console">Завдання 1. Введене значення: 80</div>
+
+</section>
+<section class="panel" id="l4-task2" data-lab="4">
+<h2>Завдання №2 (switch-case)</h2>
+
+<div class="task-cond"><b>Умова:</b> Номер 1–4 через prompt → пора року у змінній result (switch-case з default), вивести в консоль. Повна умова — у коментарях програмного коду.</div>
+<h4>Програмний код</h4>
+<pre class="code" data-src="https://raw.githubusercontent.com/nightweree/LR_IK-43_Sokolan/main/js/lesson-4.js" data-from="// ЗАВДАННЯ 2" data-to="// ЗАВДАННЯ 3"></pre>
+<h4>Результат виконання</h4>
+
+<div class="console">Завдання 2. number = 3 → result = літо</div>
+
+</section>
+<section class="panel" id="l4-task3" data-lab="4">
+<h2>Завдання №3 (Admin / User)</h2>
+
+<div class="task-cond"><b>Умова:</b> Логін через prompt, для Admin і User — запит пароля; Cancel або порожньо — «Cancelled», інакше — «I don&#x27;t know you». Повна умова — у коментарях програмного коду.</div>
+<h4>Програмний код</h4>
+<pre class="code" data-src="https://raw.githubusercontent.com/nightweree/LR_IK-43_Sokolan/main/js/lesson-4.js" data-from="// ЗАВДАННЯ 3" data-to="// ЗАВДАННЯ 4"></pre>
+<h4>Результат виконання</h4>
+<p>Введено Admin / admin123 → alert «Hello, Admin».</p>
+<div class="console">Завдання 3. Введений логін: Admin
+Завдання 3. Успішний вхід: Admin</div>
+
+</section>
+<section class="panel" id="l4-task4" data-lab="4">
+<h2>Завдання №4 (makeTransaction)</h2>
+
+<div class="task-cond"><b>Умова:</b> Функція makeTransaction(quantity, pricePerDroid) повертає повідомлення про покупку дроїдів. Повна умова — у коментарях програмного коду.</div>
+<h4>Програмний код</h4>
+<pre class="code" data-src="https://raw.githubusercontent.com/nightweree/LR_IK-43_Sokolan/main/js/lesson-4.js" data-from="// ЗАВДАННЯ 4" data-to="// ЗАВДАННЯ 5"></pre>
+<h4>Результат виконання</h4>
+
+<div class="console">Завдання 4.
+You ordered 5 droids worth 15000 credits!
+You ordered 3 droids worth 3000 credits!
+You ordered 10 droids worth 5000 credits!</div>
+
+</section>
+<section class="panel" id="l4-task5" data-lab="4">
+<h2>Завдання №5 (checkForSpam)</h2>
+
+<div class="task-cond"><b>Умова:</b> Функція checkForSpam(message) повертає true, якщо рядок містить spam або sale у будь-якому регістрі. Повна умова — у коментарях програмного коду.</div>
+<h4>Програмний код</h4>
+<pre class="code" data-src="https://raw.githubusercontent.com/nightweree/LR_IK-43_Sokolan/main/js/lesson-4.js" data-from="// ЗАВДАННЯ 5" data-to="// ЗАВДАННЯ 6"></pre>
+<h4>Результат виконання</h4>
+
+<div class="console">Завдання 5.
+false
+false
+true
+true
+true
+true</div>
+
+</section>
+<section class="panel" id="l4-task6" data-lab="4">
+<h2>Завдання №6 (filterArray)</h2>
+
+<div class="task-cond"><b>Умова:</b> Функція filterArray(numbers, value) повертає новий масив чисел, більших за value (цикл + if). Повна умова — у коментарях програмного коду.</div>
+<h4>Програмний код</h4>
+<pre class="code" data-src="https://raw.githubusercontent.com/nightweree/LR_IK-43_Sokolan/main/js/lesson-4.js" data-from="// ЗАВДАННЯ 6" data-to="// ЗАВДАННЯ 7"></pre>
+<h4>Результат виконання</h4>
+
+<div class="console">Завдання 6.
+[4,5]
+[41,76]
+[24,41,76]
+[]</div>
+
+</section>
+<section class="panel" id="l4-task7" data-lab="4">
+<h2>Завдання №7 (варіант 7)</h2>
+
+<div class="task-cond"><b>Умова:</b> Найбільший серед від&#x27;ємних і найменший серед додатних елементів; сортування за зменшенням методом вибору. Повна умова — у коментарях програмного коду.</div>
+<h4>Програмний код</h4>
+<pre class="code" data-src="https://raw.githubusercontent.com/nightweree/LR_IK-43_Sokolan/main/js/lesson-4.js" data-from="// ЗАВДАННЯ 7" data-to="// ЗАВДАННЯ 8"></pre>
+<h4>Результат виконання</h4>
+
+<div class="console">Завдання 7.
+Вхідний масив: [-35, -6, -3, -19, -36, -9, 0, -26, -40, 35]
+Найбільший серед від&#x27;ємних: -3
+Найменший серед додатних: 35
+Відсортований за зменшенням (метод вибору): [35, 0, -3, -6, -9, -19, -26, -35, -36, -40]</div>
+
+</section>
+<section class="panel" id="l4-task8" data-lab="4">
+<h2>Завдання №8 (двовимірний масив)</h2>
+
+<div class="task-cond"><b>Умова:</b> Двовимірний масив випадкових чисел → масиви додатних і від&#x27;ємних; заміна 3-го елемента, перший/останній, вставка 25. Повна умова — у коментарях програмного коду.</div>
+<h4>Програмний код</h4>
+<pre class="code" data-src="https://raw.githubusercontent.com/nightweree/LR_IK-43_Sokolan/main/js/lesson-4.js" data-from="// ЗАВДАННЯ 8" data-to="// ЗАВДАННЯ 9"></pre>
+<h4>Результат виконання</h4>
+<p>Введено −7.</p>
+<div class="console">Завдання 8. Двовимірний масив:
+[[-2,20,-9,18],[-1,3,-5,17],[13,6,2,20]]
+Додатні: [20, 18, 3, 17, 13, 6, 2, 20]
+Від&#x27;ємні: [-2, -9, -1, -5]
+Додатній масив після заміни 3-го елемента: [20, 18, -7, 17, 13, 6, 2, 20]
+Перший елемент: 20, останній елемент: 20
+Після вставки 25 після другого елемента: [20, 18, 25, -7, 17, 13, 6, 2, 20]</div>
+
+</section>
+<section class="panel" id="l4-task9" data-lab="4">
+<h2>Завдання №9 (варіант 7). Гістограма</h2>
+
+<div class="task-cond"><b>Умова:</b> реалізувати можливість уведення довільної кількості чисел у елементи форми та побудови нормалізованої
+за максимальним числом гістограми значень цих полів.</div>
+<p>Поля можна додавати й видаляти; висота стовпця = значення / максимум × 100%.</p>
+<iframe class="preview" data-src="https://nightweree.github.io/LR_IK-43_Sokolan/#lr4" style="height:760px;width:100%" title="Гістограма" loading="lazy"></iframe>
+<h4>Програмний код</h4>
+<pre class="code" data-src="https://raw.githubusercontent.com/nightweree/LR_IK-43_Sokolan/main/js/lesson-4.js" data-from="// ЗАВДАННЯ 9" data-to="// Завдання без prompt"></pre>
+
+</section>
+<section class="panel" id="l4-task10" data-lab="4">
+<h2>Завдання №10. Вікно авторизації у власному вебзастосунку</h2>
+
+<p>На головній сторінці WEB-застосунку кнопка <b>«Увійти»</b> відкриває модальне вікно авторизації з перевіркою даних:</p>
+<ul>
+  <li>e-mail — не порожній і відповідає шаблону <code>name@domain.xx</code> (регулярний вираз);</li>
+  <li>пароль — щонайменше 8 символів, велика літера та цифра;</li>
+  <li>помилки виводяться під полями під час введення, поля підсвічуються червоним / зеленим;</li>
+  <li>вікно закривається хрестиком, клавішею Esc або кліком по затемненню.</li>
+</ul>
+<p>Демо-обліковий запис: <code>student@kpi.ua</code> / <code>Aroma2026</code>. <a href="https://nightweree.github.io/IK-43_appWEB-SokolanValerii-FIOT-2026/" target="_blank">Відкрити сайт</a> і натиснути «Увійти».</p>
+<iframe class="preview" data-src="https://nightweree.github.io/IK-43_appWEB-SokolanValerii-FIOT-2026/" style="height:520px;width:100%" title="Сайт з кнопкою Увійти" loading="lazy"></iframe>
+<h4>HTML-код вікна</h4>
+<pre class="code" data-src="https://raw.githubusercontent.com/nightweree/IK-43_appWEB-SokolanValerii-FIOT-2026/main/index.html" data-from="&lt;!-- ===== ВІКНО АВТОРИЗАЦІЇ" data-to="&lt;script"></pre>
+<h4>js/auth.js</h4>
+<pre class="code" data-src="https://raw.githubusercontent.com/nightweree/IK-43_appWEB-SokolanValerii-FIOT-2026/main/js/auth.js"></pre>
+
+</section>
+<section class="panel" id="l4-conclusions" data-lab="4">
+<h2>Висновки</h2>
+
+<p>У лабораторній роботі №4 створено окремий репозиторій із JS-завданнями (index.html, style.css, папка js з файлом lesson-4.js).
+Відпрацьовано введення-виведення даних (<code>prompt</code>, <code>alert</code>, <code>console.log</code>) і шаблонні рядки,
+розгалуження <code>if / else</code> та <code>switch-case</code>, функції з параметрами та поверненням значення, роботу з рядками
+(<code>toLowerCase</code>, <code>includes</code>), цикли й масиви (<code>push</code>, <code>splice</code>), двовимірні масиви та
+генератор випадкових чисел, сортування методом вибору.</p>
+<p>За варіантом 7 реалізовано побудову нормалізованої гістограми з динамічними полями форми, а у власному вебзастосунку — вікно
+авторизації з валідацією введених даних.</p>
+
+</section>
+<section class="panel" id="l5-topic" data-lab="5">
+<h2>Тема, мета, місце розташування</h2>
+
+<h3>Лабораторна робота №5</h3>
+<p><b>Тема:</b> Об'єкт. Методи об'єкта. Масив об'єктів. Деструктуризація об'єктів. Callback. Стрілочні функції.
+Стрілочні функції як колбеки. Перебираючі методи масиву.</p>
+<p><b>Мета:</b> придбати практичні навички роботи з об'єктами, методами об'єктів, масивами об'єктів, деструктуризацією об'єктів,
+callback-функціями, стрілочними функціями, стрілочними функціями як колбеками, перебираючими методами масиву.</p>
+<h3>Місце розташування</h3>
+<table class="links"><tr><th></th><th>Репозиторій</th><th>Жива сторінка</th></tr><tr><td>Власний WEB-застосунок</td><td><a href="https://github.com/nightweree/IK-43_appWEB-SokolanValerii-FIOT-2026" target="_blank">IK-43_appWEB-SokolanValerii-FIOT-2026</a></td><td><a href="https://nightweree.github.io/IK-43_appWEB-SokolanValerii-FIOT-2026/" target="_blank">жива сторінка</a></td></tr><tr><td>Звітний HTML-документ</td><td><a href="https://github.com/nightweree/IK-43_appRECORD-SokolanValerii-FIOT-2026" target="_blank">IK-43_appRECORD-SokolanValerii-FIOT-2026</a></td><td><a href="https://nightweree.github.io/IK-43_appRECORD-SokolanValerii-FIOT-2026/" target="_blank">жива сторінка</a></td></tr><tr><td>WEB-застосунок із завданнями (JS)</td><td><a href="https://github.com/nightweree/LR_IK-43_Sokolan" target="_blank">LR_IK-43_Sokolan</a></td><td><a href="https://nightweree.github.io/LR_IK-43_Sokolan/" target="_blank">жива сторінка</a></td></tr></table>
+<p>Код: <a href="https://github.com/nightweree/LR_IK-43_Sokolan/blob/main/js/lesson-5.js" target="_blank">js/lesson-5.js</a>. Варіант <b>7</b>:</p>
+<table class="data">
+  <tr><th>Підтема</th><th>Завдання</th></tr>
+  <tr><td>Об'єкт</td><td>7, 10</td></tr><tr><td>Методи об'єкта</td><td>1, 7</td></tr>
+  <tr><td>Масив об'єктів</td><td>3, 7</td></tr><tr><td>Деструктуризація об'єктів</td><td>2, 7, 9</td></tr>
+  <tr><td>Callback-функції</td><td>4, 7</td></tr><tr><td>Стрілочні функції</td><td>3, 7</td></tr>
+  <tr><td>Стрілочні функції як колбеки</td><td>1, 7, 9</td></tr><tr><td>Перебираючі методи масиву</td><td>2, 7, 10</td></tr>
+</table>
+
+</section>
+<section class="panel" id="l5-object" data-lab="5">
+<h2>1. Об'єкт</h2>
+
+<h4>Програмний код (умови — у коментарях)</h4>
+<pre class="code" data-src="https://raw.githubusercontent.com/nightweree/LR_IK-43_Sokolan/main/js/lesson-5.js" data-from="// 1. Підтема «Об&#x27;єкт»" data-to="// 2. Підтема"></pre>
+<h4>Результат виконання</h4>
+<div class="console">--- Об&#x27;єкт. Завдання 7 ---
+До видалення: {&quot;brand&quot;:&quot;Lenovo&quot;,&quot;model&quot;:&quot;IdeaPad 5&quot;,&quot;processor&quot;:&quot;Ryzen 5 7530U&quot;,&quot;ram&quot;:&quot;16 GB&quot;,&quot;price&quot;:27999}
+Після видалення: {&quot;brand&quot;:&quot;Lenovo&quot;,&quot;model&quot;:&quot;IdeaPad 5&quot;,&quot;price&quot;:27999}
+--- Об&#x27;єкт. Завдання 10 ---
+&#x27;email&#x27; in student → true
+&#x27;phone&#x27; in student → false</div>
+
+</section>
+<section class="panel" id="l5-methods" data-lab="5">
+<h2>2. Методи об'єкта</h2>
+
+<h4>Програмний код (умови — у коментарях)</h4>
+<pre class="code" data-src="https://raw.githubusercontent.com/nightweree/LR_IK-43_Sokolan/main/js/lesson-5.js" data-from="// 2. Підтема «Методи об&#x27;єкта»" data-to="// 3. Підтема"></pre>
+<h4>Результат виконання</h4>
+<div class="console">--- Методи об&#x27;єкта. Завдання 1 ---
+Object.keys(student): [&quot;name&quot;,&quot;age&quot;,&quot;specialty&quot;,&quot;course&quot;,&quot;group&quot;]
+--- Методи об&#x27;єкта. Завдання 7 ---
+userProfile: {&quot;firstName&quot;:&quot;Валерій&quot;,&quot;lastName&quot;:&quot;Соколан&quot;,&quot;age&quot;:19,&quot;email&quot;:&quot;valerii@example.com&quot;,&quot;phone&quot;:&quot;+380 00 000 00 00&quot;,&quot;city&quot;:&quot;Київ&quot;}</div>
+
+</section>
+<section class="panel" id="l5-array" data-lab="5">
+<h2>3. Масив об'єктів</h2>
+
+<h4>Програмний код (умови — у коментарях)</h4>
+<pre class="code" data-src="https://raw.githubusercontent.com/nightweree/LR_IK-43_Sokolan/main/js/lesson-5.js" data-from="// 3. Підтема «Масив об&#x27;єктів»" data-to="// 4. Підтема"></pre>
+<h4>Результат виконання</h4>
+<div class="console">--- Масив об&#x27;єктів. Завдання 3 ---
+Перша книга: Кобзар
+Остання книга: Чорна рада
+--- Масив об&#x27;єктів. Завдання 7 ---
+Товар з id=2 видалено (індекс 1)
+Оновлений масив: [{&quot;id&quot;:1,&quot;name&quot;:&quot;Еспресо&quot;,&quot;price&quot;:45},{&quot;id&quot;:3,&quot;name&quot;:&quot;Лате&quot;,&quot;price&quot;:65},{&quot;id&quot;:4,&quot;name&quot;:&quot;Матча&quot;,&quot;price&quot;:80}]</div>
+
+</section>
+<section class="panel" id="l5-destruct" data-lab="5">
+<h2>4. Деструктуризація об'єктів</h2>
+
+<h4>Програмний код (умови — у коментарях)</h4>
+<pre class="code" data-src="https://raw.githubusercontent.com/nightweree/LR_IK-43_Sokolan/main/js/lesson-5.js" data-from="// 4. Підтема «Деструктуризація об&#x27;єктів»" data-to="// 5. Підтема"></pre>
+<h4>Результат виконання</h4>
+<div class="console">--- Деструктуризація. Завдання 2 ---
+userName: Валерій
+userEmail: valerii@example.com
+--- Деструктуризація. Завдання 7 ---
+Студент: Валерій, вік: 19, група: ІК-43
+Студент: Олена, вік: 20, група: ІК-41
+--- Деструктуризація. Завдання 9 ---
+Компанія: Aroma Coffee LLC
+Директор (directorName): Ірина</div>
+
+</section>
+<section class="panel" id="l5-callback" data-lab="5">
+<h2>5. Callback-функції</h2>
+
+<h4>Програмний код (умови — у коментарях)</h4>
+<pre class="code" data-src="https://raw.githubusercontent.com/nightweree/LR_IK-43_Sokolan/main/js/lesson-5.js" data-from="// 5. Підтема «Callback" data-to="// 6. Підтема"></pre>
+<h4>Результат виконання</h4>
+<div class="console">--- Callback. Завдання 4 ---
+Вік 25: доступ дозволено
+Вік 18: доступ дозволено
+Вік 16: доступ заборонено (менше 18)
+--- Callback. Завдання 7 --- (повідомлення з&#x27;явиться через 3 с)
+Promise.then: Дані успішно завантажено
+Callback. Завдання 7: JavaScript — цікаво! (виведено через 3 секунди)
+Callback. Завдання 7: JavaScript — цікаво! (виведено через 3 секунди)</div>
+
+</section>
+<section class="panel" id="l5-arrow" data-lab="5">
+<h2>6. Стрілочні функції</h2>
+
+<h4>Програмний код (умови — у коментарях)</h4>
+<pre class="code" data-src="https://raw.githubusercontent.com/nightweree/LR_IK-43_Sokolan/main/js/lesson-5.js" data-from="// 6. Підтема «Стрілочні функції»" data-to="// 7. Підтема"></pre>
+<h4>Результат виконання</h4>
+<div class="console">--- Стрілочні функції. Завдання 3 ---
+isEven(4) → true
+isEven(7) → false
+isEven(0) → true
+isEven(15) → false
+isEven(22) → true
+--- Стрілочні функції. Завдання 7 ---
+Привіт, Валерій!
+Привіт, Гість!</div>
+
+</section>
+<section class="panel" id="l5-arrowcb" data-lab="5">
+<h2>7. Стрілочні функції як колбеки</h2>
+
+<h4>Програмний код (умови — у коментарях)</h4>
+<pre class="code" data-src="https://raw.githubusercontent.com/nightweree/LR_IK-43_Sokolan/main/js/lesson-5.js" data-from="// 7. Підтема «Стрілочні функції як колбеки»" data-to="// 8. Підтема"></pre>
+<h4>Результат виконання</h4>
+<div class="console">--- Стрілочні як колбеки. Завдання 1 ---
+processNumber(8, n =&gt; n * 5) → 40
+--- Стрілочні як колбеки. Завдання 7 ---
+1³ = 1
+2³ = 8
+3³ = 27
+4³ = 64
+5³ = 125
+--- Стрілочні як колбеки. Завдання 9 ---
+Promise.then: Дані успішно завантажено</div>
+
+</section>
+<section class="panel" id="l5-iter" data-lab="5">
+<h2>8. Перебираючі методи масиву</h2>
+
+<h4>Програмний код (умови — у коментарях)</h4>
+<pre class="code" data-src="https://raw.githubusercontent.com/nightweree/LR_IK-43_Sokolan/main/js/lesson-5.js" data-from="// 8. Підтема «Перебираючі методи масиву»" data-to="// Запуск усіх завдань"></pre>
+<h4>Результат виконання</h4>
+<div class="console">--- Перебираючі методи. Завдання 2 ---
+Початковий: [{&quot;name&quot;:&quot;Еспресо&quot;,&quot;price&quot;:45},{&quot;name&quot;:&quot;Капучино&quot;,&quot;price&quot;:60},{&quot;name&quot;:&quot;Лате&quot;,&quot;price&quot;:65}]
+Ціна +20%: [{&quot;name&quot;:&quot;Еспресо&quot;,&quot;price&quot;:54},{&quot;name&quot;:&quot;Капучино&quot;,&quot;price&quot;:72},{&quot;name&quot;:&quot;Лате&quot;,&quot;price&quot;:78}]
+--- Перебираючі методи. Завдання 7 ---
+Усі студенти мають ≥ 60 балів: false
+Без Івана: true
+--- Перебираючі методи. Завдання 10 ---
+Категорія «кава», ціни зі знижкою 10%: [{&quot;name&quot;:&quot;Еспресо&quot;,&quot;price&quot;:40.5},{&quot;name&quot;:&quot;Капучино&quot;,&quot;price&quot;:54},{&quot;name&quot;:&quot;Лате&quot;,&quot;price&quot;:58.5}]
+Загальна вартість відібраних товарів: 1188.00 грн</div>
+
+</section>
+<section class="panel" id="l5-live" data-lab="5">
+<h2>Сторінка із завданнями</h2>
+
+<p>Результати всіх завдань ЛР №5 виводяться на сторінці WEB-застосунку із завданнями (блок Console дублює консоль браузера).</p>
+<iframe class="preview" data-src="https://nightweree.github.io/LR_IK-43_Sokolan/#lr5" style="height:640px;width:100%" title="ЛР5 на сторінці" loading="lazy"></iframe>
+
+</section>
+<section class="panel" id="l5-conclusions" data-lab="5">
+<h2>Висновки</h2>
+
+<p>У лабораторній роботі №5 за варіантом 7 відпрацьовано роботу з об'єктами (видалення властивостей оператором <code>delete</code>,
+перевірка наявності властивостей оператором <code>in</code>), методами <code>Object.keys()</code> та <code>Object.assign()</code>,
+масивами об'єктів (доступ за індексом, пошук і видалення через <code>splice()</code>), деструктуризацією з перейменуванням,
+у параметрах функції та для вкладених об'єктів.</p>
+<p>Реалізовано callback-функції (у т. ч. відкладений виклик через <code>setTimeout</code>), стрілочні функції з параметрами
+за замовчуванням, стрілочні функції як колбеки та з <code>Promise</code> (<code>.then</code> / <code>.catch</code>), а також
+перебираючі методи <code>map()</code>, <code>every()</code>, <code>filter()</code>, <code>reduce()</code>. Перебираючі методи
+разом зі стрілочними функціями дозволяють опрацьовувати масиви об'єктів коротко й без громіздких циклів.</p>
+
+</section>
     </main>
   </div>
 
-  <section class="extra" id="questions">
-    <h2>Контрольні питання</h2>
+  <section class="extra lab-extra" data-lab="1">
+    <h2>Контрольні питання до ЛР №1</h2>
     <ol>
 <li><b>Яка структура HTML-документу?</b><br>Оголошення <code>&lt;!DOCTYPE html&gt;</code>, кореневий елемент <code>&lt;html&gt;</code>, у якому розділ <code>&lt;head&gt;</code> (службова інформація: <code>&lt;meta charset&gt;</code>, <code>&lt;title&gt;</code>, підключення стилів і скриптів) та <code>&lt;body&gt;</code> (вміст, що відображається у браузері).</li>
 <li><b>Дати визначення тега.</b><br>Тег — це команда мови розмітки HTML, записана в кутових дужках (<code>&lt;p&gt;</code>), яка вказує браузеру, як інтерпретувати вміст. Теги бувають парні (відкриваючий і закриваючий <code>&lt;/p&gt;</code>) та одиночні (<code>&lt;img&gt;</code>, <code>&lt;br&gt;</code>); можуть мати атрибути.</li>
@@ -745,6 +949,22 @@
 <li><b>Які теги використовуються при роботі зі списками?</b><br><code>&lt;ol&gt;</code> (нумерований), <code>&lt;ul&gt;</code> (маркований), <code>&lt;li&gt;</code> (елемент списку), <code>&lt;dl&gt;</code>, <code>&lt;dt&gt;</code>, <code>&lt;dd&gt;</code> (список визначень).</li>
 <li><b>Перерахувати засоби опису таблиць в HTML.</b><br>Структурні теги (<code>table, tr, th, td, thead, tbody, tfoot, caption, colgroup, col</code>), атрибути об'єднання комірок (<code>colspan, rowspan</code>), атрибути оформлення (<code>border, cellpadding, cellspacing, width, height, align, valign, bgcolor</code>), атрибут <code>scope</code>, а також властивості CSS (<code>border, border-collapse, padding, text-align</code> тощо).</li>
     </ol>
+  </section>
+  <section class="extra lab-extra" data-lab="2">
+    <h2>Контрольні питання до ЛР №2</h2>
+    <ol><li><b>Для чого використовуються каскадні таблиці стилів?</b><br>CSS відокремлює оформлення від структури: колір, шрифти, відступи, розміщення елементів задаються окремо від HTML, що спрощує підтримку та дозволяє використовувати одні стилі на багатьох сторінках.</li><li><b>Які методи визначення стилів в HTML-документі ви знаєте?</b><br>Вбудовані (атрибут <code>style</code>), внутрішні (тег <code>&lt;style&gt;</code> у head), зовнішні (файл .css, підключений через <code>&lt;link&gt;</code> або <code>@import</code>).</li><li><b>У чому різниця між принципами каскадування і спадкування?</b><br>Каскадування визначає, яке з кількох правил для одного елемента перемагає (важливість, специфічність, порядок). Спадкування — передача значень деяких властивостей (color, font) від батьківського елемента дочірнім.</li><li><b>Як оформлюються селектори тегу і класу?</b><br>Селектор тегу — ім'я тегу: <code>p {…}</code>. Селектор класу — крапка й назва: <code>.card {…}</code>, у HTML — <code>class="card"</code>.</li><li><b>Для чого використовується ідентифікатор?</b><br>Для унікального позначення одного елемента: стилізація <code>#id</code>, внутрішні посилання <code>href="#id"</code>, доступ із JavaScript <code>getElementById</code>.</li><li><b>Наведіть приклади оформлення текстових елементів.</b><br><code>font-family</code>, <code>font-size</code>, <code>font-weight</code>, <code>color</code>, <code>line-height</code>, <code>text-align</code>, <code>text-decoration</code>, <code>text-shadow</code>, <code>letter-spacing</code>, <code>text-transform</code>.</li></ol>
+  </section>
+  <section class="extra lab-extra" data-lab="3">
+    <h2>Контрольні питання до ЛР №3</h2>
+    <ol><li><b>На яких трьох базових концепціях засновані методики верстки засобами CSS?</b><br>Блочна модель (box model), позиціонування (position) та потік документа / плаваючі елементи (float), а в сучасній верстці — flexbox і grid.</li><li><b>Фіксований тип макета. Переваги та недоліки</b><br>Ширина задана в пікселях. + однаковий вигляд, простота. − горизонтальна прокрутка на малих екранах, порожнє місце на великих.</li><li><b>Гумовий тип макета. Переваги та недоліки</b><br>Ширини у відсотках. + заповнює весь екран. − на широких екранах задовгі рядки, на вузьких — стиснення.</li><li><b>Еластичний тип макета. Переваги та недоліки</b><br>Розміри в em/rem залежать від розміру шрифту. + масштабується разом з текстом. − складніше розрахувати, може не поміститися в екран.</li><li><b>Адаптивний тип макета. Переваги та недоліки</b><br>Медіа-запити змінюють макет під розмір екрана. + зручно на всіх пристроях. − більше коду і тестування.</li><li><b>Комбінований тип макета. Переваги та недоліки</b><br>Поєднання типів (напр., гумовий контейнер з max-width + адаптивність). + гнучкість. − вища складність.</li><li><b>Як створити веб-сторінку, використовуючи розмітку за допомогою таблиці?</b><br>Таблиця на всю сторінку, рядки — шапка/вміст/підвал, колонки — комірки; об'єднання через colspan/rowspan; ширини в px (фіксована) або % (гумова). Приклад — Завдання №2, варіант 7.</li><li><b>Як створити веб-сторінку, використовуючи розмітку за допомогою плаваючих блоків?</b><br>Блоки div/header/aside з <code>float: left</code> і заданою шириною, підвал з <code>clear: both</code>. Приклад — Завдання №2, варіант 8.</li></ol>
+  </section>
+  <section class="extra lab-extra" data-lab="4">
+    <h2>Контрольні питання до ЛР №4</h2><p><i>Відповіді — у теоретичних відомостях методички та коментарях до програмного коду.</i></p>
+    <ol><li>Які основні способи підключення JavaScript до HTML-документа?</li><li>Для чого використовується тег &lt;script&gt;?</li><li>Які типи даних підтримує JavaScript?</li><li>Що таке змінна та які ключові слова використовуються для її оголошення?</li><li>Що таке шаблонні рядки і як вони створюються?</li><li>Як здійснюється підстановка значень у шаблонні рядки?</li><li>Що таке оператори в JavaScript та які їх категорії?</li><li>Що таке масив і як його оголосити?</li><li>Які способи додавання та видалення елементів масиву ви знаєте?</li><li>Яке призначення методів slice() і splice()?</li><li>Що таке функція та які способи оголошення функцій існують?</li><li>Що таке параметри та аргументи функції?</li><li>Для чого використовується return?</li><li>Що таке стрілкова функція?</li><li>Що таке область видимості змінних?</li><li>Що таке callback-функція?</li></ol>
+  </section>
+  <section class="extra lab-extra" data-lab="5">
+    <h2>Контрольні питання до ЛР №5</h2><p><i>Відповіді — у теоретичних відомостях методички та коментарях до програмного коду.</i></p>
+    <ol><li>Що таке об'єкт у JavaScript?</li><li>Якими способами можна отримати доступ до властивостей об'єкта?</li><li>Як додати, змінити та видалити властивість об'єкта?</li><li>Що таке метод об'єкта? Для чого this?</li><li>Що таке масив об'єктів?</li><li>Що таке деструктуризація? Як перейменувати змінну та задати значення за замовчуванням?</li><li>Що таке callback-функція? Чим відрізняються синхронні та асинхронні callback?</li><li>Особливості синтаксису стрілочних функцій, неявне повернення, this.</li><li>Призначення forEach(), map(), filter(), find(), findIndex(), some(), every().</li><li>Які методи повертають новий масив, а які — логічне значення?</li></ol>
   </section>
 
   <section class="extra" id="references">
@@ -768,5 +988,6 @@
 
   <footer>&copy; 2026 Соколан Валерій, група ІК-43, ФІОТ ІСТ</footer>
 </div>
+<script src="report.js"></script>
 </body>
 </html>
